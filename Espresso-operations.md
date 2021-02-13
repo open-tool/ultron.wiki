@@ -1,3 +1,5 @@
+## How to use?
+
 Simple espresso operation looks like this
 
 ```kotlin
@@ -31,7 +33,7 @@ object SomePage : Page<SomePage>() {
     }
 }
 ```
-## Custom timeout for any operation.
+## Custom timeout for any operation
 
 ```kotlin
 withId(R.id.last_event_status).withTimeout(10_000).isDisplayed()
@@ -53,4 +55,75 @@ object SomePage : Page<SomePage>() {
 }
 ```
 
+## Dialog and popup
+
+To execute any operation inside dialog or popup with espresso you have to specify correct root element
+```kotlin
+onView(withText("OK"))).inRoot(isDialog()).perform(click())
+onView(withText("Cancel")).inRoot(isPlatformPopup()).perform(click())
+```
+Here is a point we need to put our minds on. 
+
+**Ultron extends not only `Matcher<View>` object but also `ViewInteraction` and `DataInteraction` objects**
+
+`onView(withText("OK"))).inRoot(isDialog())` returns _ViewInteraction_. Therefore it's possible to use Ultron operations with dialogs.
+
+So the best way would be a following
+
+```kotlin
+object DialogPage : Page<DialogPage>() {
+    val okButton = onView(withText(R.string.ok_button))).inRoot(isDialog())
+    val cancelButton = onView(withText(R.string.cancel_button))).inRoot(isDialog())
+}
+...
+fun someUserStepInsideSomePage(){
+    DialogPage.okButton.click()
+    somePageElement.isDisplayed()
+}
+```
 ## Extend framework with your own ViewActions and ViewAssertions
+
+Under the hood all espresso Ultron operations are described in `UltronEspressoInteraction` class. That is why you just need to extend this class using [kotlin extension function](https://kotlinlang.org/docs/extensions.html), e.g.
+```kotlin
+fun <T> UltronEspressoInteraction<T>.appendText(text: String) = apply {
+    UltronEspresso.executeAction(
+        UltronEspressoOperation(
+            operationBlock = getInteractionActionBlock(AppendTextAction(text)),
+            name = "AppendText '$text' to ${getInteractionMatcher()}",
+            description = "${interaction!!::class.simpleName} APPEND_TEXT to ${getInteractionMatcher()} during $timeoutMs ms",
+            type = EspressoActionType.CUSTOM,
+            timeoutMs = timeoutMs ?: UltronConfig.Espresso.ACTION_TIMEOUT
+        )
+    )
+}
+```
+`AppendTextAction` is a custom ViewAction, smth like that
+```kotlin
+class AppendTextAction(private val value: String) : ViewAction {
+    override fun getConstraints() = allOf(isDisplayed(), isAssignableFrom(TextView::class.java))
+    override fun perform(uiController: UiController, view: View) {
+        (view as TextView).apply {
+            this.text = "$text$value"
+        }
+        uiController.loopMainThreadUntilIdle()
+    }
+    ...
+}
+```
+
+To make your custom operation 100% native for Ultron framework it's required to add 3 lines more
+
+```kotlin
+//support action for all Matcher<View>
+fun Matcher<View>.appendText(text: String) = UltronEspressoInteraction(onView(this)).appendText(text)
+
+//support action for all ViewInteractions
+fun ViewInteraction.appendText(text: String) = UltronEspressoInteraction(this).appendText(text)
+
+//support action for all DataInteractions
+fun DataInteraction.appendText(text: String) =  UltronEspressoInteraction(this).appendText(text)
+```
+Finally you are able to use this custom operation
+```kotlin
+withId(R.id.text_input).appendText("some text to append")
+```
