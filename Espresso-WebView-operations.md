@@ -1,0 +1,71 @@
+There are 3 different objects to interact with. 
+
+* `UltronWebDocument` - wraps operations with WebView DOM document (execute JS script and etc).
+* `UltronWebElement` - represents a DOM element. Provides operations with element (`webClick`, `replaceText`, `exists` etc)
+* `UltronWebElements` - represents a list of similar WebElements. 
+
+## How to use?
+
+### UltronWebDocument
+
+It contains a set of static methods. For example
+```kotlin
+UltronWebDocument.evalJS("document.getElementById(\"title\").innerHTML = '$title';")
+UltronWebDocument.assertThat(
+            webContent(
+                elementById(
+                    "apple_link",
+                    withTextContent("Apple")
+                )
+            )
+        )
+```
+
+### UltronWebElement
+`UltronWebElement` has a list of companion object methods that help us to create an instance of UltronWebElement. Full list is here - [UltronWebElement](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/core/espressoweb/webelement/UltronWebElement.kt)
+
+```kotlin
+import com.atiurin.ultron.core.espressoweb.webelement.UltronWebElement.Companion.id
+//other imports
+
+id("text_input").webKeys("Ultron")
+className("css_button").webClick()
+xpath("some_xpath_link").hasAttribute("href", "https://github.com/alex-tiurin/ultron")
+```
+
+### UltronWebElements
+
+It helps to find similar elements.
+```kotlin
+classNames("link").getElements()
+   .find { ultronWebElement ->
+        ultronWebElement.isSuccess {
+            withTimeout(100).hasText("Apple")
+        }
+   }?.webClick()
+```
+
+## Best practice
+
+Specify web elements as properties of PageObject class. 
+
+```kotlin
+object WebViewPage : Page<WebViewPage>() {
+    private val button = id("button")
+    private val textInput = id("text_input")
+    private val title = xpath("some_xpath")
+}
+```
+
+Use this properties in page steps
+```kotlin
+object WebViewPage : Page<WebViewPage>() {
+    //page elements
+    fun someUserStepOnWebView(expectedEventText: String){
+         textInput.replaceText(expectedEventText)
+         button.webClick()
+         title.hasText(expectedEventText)
+    }
+}
+```
+It's preferable to use `id` or `xpath` to create `UltronWebElement` instance because they provide very profitable method `hasAttribute`
