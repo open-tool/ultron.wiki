@@ -20,6 +20,10 @@ There is a list of methods to interact with RecyclerView and it could be extende
 ```kotlin
 object FriendsListPage : Page<FriendsListPage>() {
     val recycler = withRecyclerView(R.id.recycler_friends)
+    fun someStep(){
+        recycler.assertEmpty()
+        recycler.hasContentDescription("Description")
+    }
 }
 ```
 
@@ -29,16 +33,22 @@ object FriendsListPage : Page<FriendsListPage>() {
 
 ### Simple Item
 
-If you don't need to interact with item child just use an `item` method
+If you don't need to interact with item child just use methods like `item`, `firstItem`, `lastItem`, `itemMatched` and etc
 
 ```kotlin
-recycler.item(hasDescendant(withText("Gunther"))).isDisplayed()
-```
-It's also possible to find an item with position
+recycler.item(position = 10, autoScroll = true).click() // find item at position 10 and scroll to this item 
+recycler.item(matcher = hasDescendant(withText("Janice"))).isDisplayed()
+recycler.firstItem().click() //take first RecyclerView item
+recycler.lastItem().isCompletelyDisplayed()
 
-```kotlin
-recycler.item(3).click()
+// if it's impossible to specify unique matcher for target item
+val matcher = hasDescendant(withText("Friend"))
+recycler.itemMatched(matcher, index = 2).click() //return 3rd matched item, because index starts from zero
+recycler.firstItemMatched(matcher).isDisplayed()
+recycler.lastItemMatched(matcher).isDisplayed()
+recycler.getItemsAdapterPositionList(matcher) // return positions of all matched items
 ```
+You don't need to worry about scroll to item. By default autoscroll in all item accessor method equals true.
 
 ### Complex item with children
 
@@ -53,13 +63,19 @@ class FriendRecyclerItem : UltronRecyclerViewItem() {
 ```
 **Note: you have to use lazy initialisation here.**
 
-Now you're able to get `FriendRecyclerItem` object using `getItem` method of `UltronRecyclerView`
+Now you're able to get `FriendRecyclerItem` object using methods `getItem`, `getFirstItem`, `getLastItem` etc
 
 ```kotlin
-//with matcher
-recycler.getItem<FriendRecyclerItem>(hasDescendant(withText("Ross Geller"))).status.hasText("UNAGI")
-//with position
-recycler.getItem<FriendRecyclerItem>(1).status.hasText("UNAGI")
+recycler.getItem<FriendRecyclerItem>(position = 10, autoScroll = true).status.hasText("UNAGI")
+recycler.getItem<FriendRecyclerItem>(matcher = hasDescendant(withText("Janice"))).status.textContains("Oh. My")
+recycler.getFirstItem<FriendRecyclerItem>().avatar.click() //take first RecyclerView item
+recycler.getLastItem<FriendRecyclerItem>().isCompletelyDisplayed()
+
+// if it's impossible to specify unique matcher for target item
+val matcher = hasDescendant(withText(containsString("Friend")))
+recycler.getItemMatched<FriendRecyclerItem>(matcher, index = 2).name.click() //return 3rd matched item, because index starts from zero
+recycler.getFirstItemMatched<FriendRecyclerItem>(matcher).name.hasText("Friend1")
+recycler.getLastItemMatched<FriendRecyclerItem>(matcher).avatar.isDisplayed()
 ```
 ### _Best practice_ - add a method to Page class that returns `FriendRecyclerItem` 
 
