@@ -34,9 +34,20 @@ perform(viewAction: ViewAction, description: String = "")
 //------ assertions ------ 
 isDisplayed()
 isNotDisplayed()
-isNotDisplayed()
-isNotDisplayed()
-isNotDisplayed()
+isCompletelyDisplayed()
+isDisplayingAtLeast(percentage: Int)
+doesNotExist()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
+isEnabled()
 ```
 
 ## Best practice
