@@ -29,7 +29,7 @@ swipeRight()
 swipeUp()
 swipeDown()
 scrollTo()
-perform(viewAction: ViewAction)                                    // execute custom espresso action as Ultron one
+perform(viewAction: ViewAction)          // execute custom espresso action as Ultron one
 
 //------ assertions ------ 
 isDisplayed()
@@ -57,11 +57,11 @@ hasContentDescription(text: String)
 hasContentDescription(resourceId: Int)
 hasContentDescription(charSequenceMatcher: Matcher<CharSequence>) 
 contentDescriptionContains(text: String)
-assertMatches(condition: Matcher<View>)                            // execute custom espresso assertion as Ultron one
+assertMatches(condition: Matcher<View>) // execute custom espresso assertion as Ultron one
 
 //------ general ------ 
-withTimeout(timeoutMs: Long)                                       // set custom timeout for operations
-withResultHandler(resultHandlerBlock)                              // set custom result handler and process operation result 
+withTimeout(timeoutMs: Long)            // set custom timeout for operations
+withResultHandler(resultHandlerBlock)   // set custom result handler and process operation result 
 ```
 
 ## Best practice
