@@ -29,7 +29,7 @@ swipeRight()
 swipeUp()
 swipeDown()
 scrollTo()
-perform(viewAction: ViewAction, description: String = "") 
+perform(viewAction: ViewAction)                                    // execute custom espresso action as Ultron one
 
 //------ assertions ------ 
 isDisplayed()
@@ -38,16 +38,30 @@ isCompletelyDisplayed()
 isDisplayingAtLeast(percentage: Int)
 doesNotExist()
 isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
-isEnabled()
+isNotEnabled()
+isSelected()
+isNotSelected()
+isClickable()
+isNotClickable()
+isChecked()
+isNotChecked()
+isFocusable()
+isNotFocusable()
+hasFocus()
+isJavascriptEnabled()
+hasText(text: String) 
+hasText(resourceId: Int)
+hasText(stringMatcher: Matcher<String>)
+textContains(text: String)
+hasContentDescription(text: String)
+hasContentDescription(resourceId: Int)
+hasContentDescription(charSequenceMatcher: Matcher<CharSequence>) 
+contentDescriptionContains(text: String)
+assertMatches(condition: Matcher<View>)                            // execute custom espresso assertion as Ultron one
+
+//------ general ------ 
+withTimeout(timeoutMs: Long)                                       // set custom timeout for operations
+withResultHandler(resultHandlerBlock)                              // set custom result handler and process operation result 
 ```
 
 ## Best practice
