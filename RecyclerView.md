@@ -19,14 +19,56 @@ There is a list of methods to interact with RecyclerView and it could be extende
 
 ```kotlin
 object FriendsListPage : Page<FriendsListPage>() {
-    val recycler = withRecyclerView(R.id.recycler_friends)
+    // param loadTimeout in ms specifies a time of waiting while RecyclerView items will be loaded
+    val recycler = withRecyclerView(R.id.recycler_friends, loadTimeout = 10_000L) 
     fun someStep(){
         recycler.assertEmpty()
         recycler.hasContentDescription("Description")
     }
 }
 ```
+`UltronRecyclerView` api
 
+```kotlin
+// ----- assertions -----
+assertEmpty()                                 //Asserts RecyclerView has no item
+assertSize(expected: Int)                     //Asserts RecyclerView list has [expected] items count during
+assertHasItemAtPosition(position: Int)        // Asserts RecyclerView list has item at [position]
+assertMatches(matcher: Matcher<View>)         // Assert RecyclerView matches custom condition
+isDisplayed()
+isNotDisplayed()
+doesNotExist()
+isEnabled()
+isNotEnabled()
+hasContentDescription(contentDescription: String)
+hasContentDescription(resourceId: Int)
+hasContentDescription(charSequenceMatcher: Matcher<CharSequence>)
+contentDescriptionContains(text: String)
+// ----- item providers for simple UltronRecyclerViewItem -----
+// all item provider methods has param [autoScroll: Boolean = true]. It's shown only once but all of them has it
+item(matcher: Matcher<View>, autoScroll: Boolean = true): UltronRecyclerViewItem 
+item(position: Int): UltronRecyclerViewItem 
+firstItem(): UltronRecyclerViewItem
+lastItem(): UltronRecyclerViewItem
+
+// Sometimes it is impossible to provide unique matcher for RecyclerView item
+// There is a set of methods to access not unique items by matcher and index
+// index is a value from 0 to lastIndex of matched items
+itemMatched(matcher: Matcher<View>, index: Int): UltronRecyclerViewItem
+firstItemMatched(matcher: Matcher<View>): UltronRecyclerViewItem
+lastItemMatched(matcher: Matcher<View>): UltronRecyclerViewItem
+
+// ----- item providers for UltronRecyclerViewItem subclasses -----
+// following methods return a generic type T which is a subclass of UltronRecyclerViewItem
+getItem(matcher: Matcher<View>, autoScroll: Boolean = true): T  
+getItem(position: Int): T  
+getFirstItem(): T 
+getLastItem(): T
+
+getItemMatched(matcher: Matcher<View>, index: Int): T
+getFirstItemMatched(matcher: Matcher<View>): T
+getLastItemMatched(matcher: Matcher<View>): T
+```
 ## UltronRecyclerViewItem
 
 `UltronRecyclerView` provides an access to `UltronRecyclerViewItem`. 
