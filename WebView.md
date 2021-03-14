@@ -33,6 +33,7 @@ className("css_button").webClick()
 xpath("some_xpath_link").hasAttribute("href", "https://github.com/alex-tiurin/ultron")
 ```
 
+
 ### UltronWebElements
 
 It helps to find similar elements.
@@ -69,3 +70,29 @@ object WebViewPage : Page<WebViewPage>() {
 }
 ```
 It's preferable to use `id` or `xpath` to create `UltronWebElement` instance because they provide very profitable method `hasAttribute`
+
+## UltronWebElement operations
+
+```kotlin
+//actions
+clearElement()                                // clears content from an editable element
+replaceText(String)                           // simulates javascript clear and key events sent to a certain element
+webKeys(String)                               // simulates javascript key events sent to a certain element
+getText()                                     // returns the visible text beneath a given DOM element
+webScrollIntoView()                           // executes scroll to view
+webScrollIntoViewBoolean()                    // returns if the desired element is in view after scrolling
+webClick()                                    // simulates the javascript events to click on a particular element
+
+//assertions
+containsText(String)                          // asserts that DOM element contains visible text beneath it self 
+exists()                                      // asserts that element exists in webView
+hasText(String)                               // asserts that DOM element has visible text beneath it self
+hasAttribute(String, Matcher<String>)         // assert any html attribute value
+assertThat(WebAssertion)                      // use any webAssertion to assert it safely 
+
+isSuccess(block: UltronWebElement.() -> Unit) // transforms any action or assertion to Boolean value 
+reset()                                       // removes the Element and Window references from this interaction
+withTimeout(timeoutMs: Long)                  // set custom timeout
+withResultHandler(resultHandlerBlock)         // provides the ability to process operation result in custom way
+withContextual(UltronWebElement)              // set a parent element
+```
