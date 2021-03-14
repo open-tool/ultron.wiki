@@ -1,5 +1,6 @@
 ## How to use?
 
+
 Simple espresso operation looks like this
 
 ```kotlin
@@ -11,6 +12,26 @@ the same with **Ultron**
 withId(R.id.send_button).isDisplayed().click()
 ```
 Names of all Ultron operations are the same as espresso one. There are a lot of additional operations those simplifies test development.
+
+```kotlin
+//------ actions ------ 
+click()
+doubleClick()
+longClick()
+typeText(text: String)
+replaceText(text: String)
+clearText()
+pressKey(keyCode: Int)
+pressKey(key: EspressoKey)
+closeSoftKeyboard()
+swipeLeft()
+swipeRight()
+swipeUp()
+swipeDown()
+scrollTo()
+perform(viewAction: ViewAction, description: String = "") 
+
+```
 
 ## Best practice
 
