@@ -20,6 +20,16 @@ UltronWebDocument.assertThat(
             )
         )
 ```
+Full list:
+
+```kotlin
+forceJavascriptEnabled(webViewMatcher, timeoutMs, ..)            // performs a force enable of Javascript on a WebView
+evalJS(script: String, webViewMatcher, timeoutMs, ..)            // evaluate JS on webView
+assertThat(WebAssertion, webViewMatcher, ..)                     // use any webAssertion to assert it safely
+selectActiveElement(..): ElementReference                        // finds the currently active element in the document
+selectFrameByIndex(index: Int, ..): WindowReference              // selects a subframe of the currently selected window by it's index
+selectFrameByIdOrName(idOrName: String, ..): WindowReference     // selects a subframe of the current window by it's name or id
+```
 
 ### UltronWebElement
 `UltronWebElement` has a list of companion object methods that help us to create an instance of UltronWebElement. Full list is here - [UltronWebElement](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/core/espressoweb/webelement/UltronWebElement.kt)
@@ -32,46 +42,9 @@ id("text_input").webKeys("Ultron")
 className("css_button").webClick()
 xpath("some_xpath_link").hasAttribute("href", "https://github.com/alex-tiurin/ultron")
 ```
-
-
-### UltronWebElements
-
-It helps to find similar elements.
-```kotlin
-classNames("link").getElements()
-   .find { ultronWebElement ->
-        ultronWebElement.isSuccess {
-            withTimeout(100).hasText("Apple")
-        }
-   }?.webClick()
-```
-
-## Best practice
-
-Specify web elements as properties of PageObject class. 
-
-```kotlin
-object WebViewPage : Page<WebViewPage>() {
-    private val button = id("button")
-    private val textInput = id("text_input")
-    private val title = xpath("some_xpath")
-}
-```
-
-Use this properties in page steps
-```kotlin
-object WebViewPage : Page<WebViewPage>() {
-    //page elements
-    fun someUserStepOnWebView(expectedEventText: String){
-         textInput.replaceText(expectedEventText)
-         button.webClick()
-         title.hasText(expectedEventText)
-    }
-}
-```
 It's preferable to use `id` or `xpath` to create `UltronWebElement` instance because they provide very profitable method `hasAttribute`
 
-## UltronWebElement operations
+Full operations list
 
 ```kotlin
 //actions
@@ -96,3 +69,46 @@ withTimeout(timeoutMs: Long)                  // set custom timeout
 withResultHandler(resultHandlerBlock)         // provides the ability to process operation result in custom way
 withContextual(UltronWebElement)              // set a parent element
 ```
+
+### UltronWebElements
+
+It helps to find similar elements.
+```kotlin
+classNames("link").getElements()
+   .find { ultronWebElement ->
+        ultronWebElement.isSuccess {
+            withTimeout(100).hasText("Apple")
+        }
+   }?.webClick()
+```
+It has only 2 usable methods
+
+```kotlin
+getElements(): List<UltronWebElement>
+getSize(): Int
+```
+## Best practice
+
+Specify web elements as properties of PageObject class. 
+
+```kotlin
+object WebViewPage : Page<WebViewPage>() {
+    private val button = id("button")
+    private val textInput = id("text_input")
+    private val title = xpath("some_xpath")
+}
+```
+
+Use this properties in page steps
+```kotlin
+object WebViewPage : Page<WebViewPage>() {
+    //page elements
+    fun someUserStepOnWebView(expectedEventText: String){
+         textInput.replaceText(expectedEventText)
+         button.webClick()
+         title.hasText(expectedEventText)
+    }
+}
+```
+
+
