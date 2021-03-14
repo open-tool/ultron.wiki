@@ -31,6 +31,12 @@ swipeDown()
 scrollTo()
 perform(viewAction: ViewAction, description: String = "") 
 
+//------ assertions ------ 
+isDisplayed()
+isNotDisplayed()
+isNotDisplayed()
+isNotDisplayed()
+isNotDisplayed()
 ```
 
 ## Best practice
