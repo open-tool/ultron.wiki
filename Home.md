@@ -3,7 +3,7 @@ Ultron has a lot of cool features.
 * [Espresso operations](https://github.com/alex-tiurin/ultron/wiki/Espresso-operations)
 * [Espresso Web operations (Interaction with WebView)](https://github.com/alex-tiurin/ultron/wiki/WebView)
 * [UI Automator operation (Both UiObject and UiObject2)](https://github.com/alex-tiurin/ultron/wiki/UI-Automator-operation)
-* [Easies interaction with RecyclerView lists?](https://github.com/alex-tiurin/ultron/wiki/RecyclerView)
+* [Easiest interaction with RecyclerView lists?](https://github.com/alex-tiurin/ultron/wiki/RecyclerView)
 * Listeners on all operations
 * RuleSequence + SetUps & TearDowns for tests = full control under your tests 
 * Any operation as a boolean value
