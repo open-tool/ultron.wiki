@@ -183,11 +183,67 @@ object SomePage : Page<SomePage>() {
 ```
 ## Boolean operation result
 
-There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it resonable to specify custom timeout for some operations.
+There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it's resonable to specify custom timeout for some operations.
 
 ```kotlin
 val isButtonDisplayed = byResId(R.id.button).isSuccess { withTimeout(2_000).isDisplayed() }
 if (isButtonDisplayed) {
     //do some reasonable actions
+}
+```
+
+## Extend framework with your own action and assertion
+
+```kotlin
+// actually it is not required to create custom  UltronOperationType, but could be useful later
+enum class CustomUltronOperations : UltronOperationType {
+    ADD_TEXT_PREFIX 
+}
+// add extension function to UltronUiObject2 that calls `executeAction`
+fun UltronUiObject2.addPrefixText(prefix: String) = apply {
+    executeAction(
+        actionBlock = {
+            val initialText = uiObject2ProviderBlock()!!.text
+            uiObject2ProviderBlock()!!.text = prefix + initialText
+        },
+        name = "Add text prefix '$prefix' to $selectorDesc",
+        type = CustomUltronOperations.ADD_TEXT_PREFIX,
+        description = "UiObject2 action '${CustomUltronOperations.ADD_TEXT_PREFIX}' '$prefix' to $selectorDesc during $timeoutMs ms",
+        timeoutMs = timeoutMs,
+        resultHandler = resultHandler
+    )
+}
+// use new ability as native one
+object SomePage : Page<SomePage>() {
+    private val search = byResId(R.id.search)  
+    fun someUserStep(prefixText: String){
+         search.addPrefixText(prefix)
+    }
+}
+```
+The same easy way to add custom assertion
+
+```kotlin
+enum class CustomUltronOperations : UltronOperationType {
+    ADD_TEXT_PREFIX, ASSERT_HAS_ANY_CHILD
+}
+// add extension function to UltronUiObject2 that calls `executeAssertion`
+fun UltronUiObject2.assertHasAnyChild() = apply {
+    executeAssertion(
+            assertionBlock = { uiObject2ProviderBlock()!!.childCount > 0 },
+            name = "Assert $selectorDesc has any child",
+            type = CustomUltronOperations.ASSERT_HAS_ANY_CHILD,
+            description = "UiObject2 assertion '${CustomUltronOperations.ASSERT_HAS_ANY_CHILD}' of $selectorDesc during $timeoutMs ms",
+            timeoutMs = timeoutMs,
+            resultHandler = resultHandler
+    )
+}
+// use new ability as native one
+object SomePage : Page<SomePage>() {
+    private val searchResult = byResId(R.id.search_result)  
+    fun someUserStep(prefixText: String){
+         search.addPrefixText(prefix)
+         searchResult.assertHasAnyChild()
+    }
 }
 ```
