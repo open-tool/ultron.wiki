@@ -32,6 +32,15 @@ The last one looks a little bit better :)
 
 `byResId(R.id.button1)` actually returns `UltronUiObject2`. It has all methods of standart UiObject2 and also provide a lot of new features.
 
+There is a set of static methods to create `UltronUiObject2`.
+
+```kotlin
+byResId(@IntegerRes resourceId: Int) // specify element with target application resourceId
+by(bySelector: BySelector) // eg by(By.res("com.android.camera2","shutter_button"))
+```
+
+`UltronUiObject2` api
+
 ```kotlin
 // data providers
 getParent(): UltronUiObject2? //return this object's parent, or null if it has no parent
@@ -46,7 +55,6 @@ getVisibleBounds(): Rect? // return the visible bounds of this object in screen 
 getVisibleCenter(): Point? // return a point in the center of the visible bounds of this object
 getResourceName(): String? // return the fully qualified resource name for this object's id
 getContentDescription(): String? // return the content description for this object
-
 
 //actions
 click(duration: Long = 0) // A basic click is a touch down and touch up over the same point with no delay.
@@ -81,24 +89,38 @@ hasContentDescription(contentDesc: String)
 contentDescriptionContains(contentDescSubstring: String)
 contentDescriptionIsNullOrEmpty()
 contentDescriptionIsNotNullOrEmpty()
-
 isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
-isCheckable()
+isNotCheckable()
+isChecked()
+isNotChecked()
+isClickable()
+isNotClickable()
+isEnabled()
+isNotEnabled()
+isFocusable()
+isNotFocusable()
+isFocused()
+isNotFocused()
+isLongClickable()
+isNotLongClickable()
+isScrollable()
+isNotScrollable()
+isSelected()
+isNotSelected()
+isDisplayed()
+isNotDisplayed()
+assertThat(assertBlock: UiObject2.() -> Boolean, assertionDescription: String) // custom assertion of UiObject2
 ```
+
+# Speed up all operations
+
+**Ultron** operation could be significantly faster then UI Automator one. To accelerate all operations add only one line of code in tests precondition.
+
+```kotlin
+@BeforeClass
+@JvmStatic
+fun speedUpAutomator() {
+    UltronConfig.UiAutomator.speedUp()
+}
+```
+
