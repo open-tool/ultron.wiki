@@ -106,7 +106,7 @@ object SomePage : Page<SomePage>() {
     }
 }
 ```
-### Boolean operation result
+## Boolean operation result
 
 There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it resonable to specify custom timeout for some operations.
 
