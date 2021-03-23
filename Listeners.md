@@ -50,3 +50,22 @@ abstract class BaseTest {
     }
 }
 ```
+
+# Configuration
+
+Basically we already know how to add new listener. But there are other options to configure Ultron listeners.
+
+First of all Ultron by default already has [LogLifecycleListener](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/listeners/LogLifecycleListener.kt) that writes some usable info to logcat.
+
+## Lifecycles
+
+Ultron has 3 different lifecycles that watch for different operations.
+- UltronEspressoOperationLifecycle
+- UltronWebLifecycle (WebView operations)
+- UltronUiAutomatorLifecycle
+
+It is possible to add listener for any of these lifecycles.
+
+`UltronUiAutomatorLifecycle.addListener(ScreenshotLifecycleListener())`
+
+In this case _ScreenshotLifecycleListener_ will be applied only for UI Automator operations.
