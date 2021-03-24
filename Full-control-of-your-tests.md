@@ -1,4 +1,4 @@
-# RuleSequence + SetUps & TearDowns for tests = full control under your tests
+# RuleSequence + SetUps & TearDowns for tests = full control of your tests
 
 - control the execution of pre- and postconditions of each test
 - control the moment of activity launching. It is one of the most  important point in android automation.
