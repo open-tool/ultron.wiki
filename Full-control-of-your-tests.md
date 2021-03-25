@@ -47,14 +47,17 @@ Full code sample:
 - [BaseTest](https://github.com/alex-tiurin/ultron/blob/master/sample-app/src/androidTest/java/com/atiurin/sampleapp/tests/BaseTest.kt)
 - [DemoEspressoTest](https://github.com/alex-tiurin/ultron/blob/master/sample-app/src/androidTest/java/com/atiurin/sampleapp/tests/espresso/DemoEspressoTest.kt)
 
+To learn more about order of rules execution see [Deep dive into rules order with RuleSequence](https://github.com/alex-tiurin/ultron/wiki/Deep-dive-into-rules-order-with-RuleSequence)
+
+
 ## SetUpRule 
 
 This rule allows you to specify lambdas which will be definitely invoked before a test is started.
 Moreover in combination with **RuleSequence** setup lambdas could be invoked before an activity is launched.
 
-### Precondition for all tests
+### Precondition for each tests
 
-Add lambda to `SetUpRule` without any string key
+Add lambda to `SetUpRule` without any string key and it will be executed before each test in class.
 
 ```kotlin
 open val setupRule = SetUpRule()
@@ -71,7 +74,9 @@ open val setupRule = SetUpRule()
 2. add `@SetUp` annotation with specified key to desired test
 
 ```kotlin
-setupRule.add(FIRST_CONDITION){ Log.info("$FIRST_CONDITION setup, executed for test with annotation @SetUp(FIRST_CONDITION)")  }
+setupRule.add(FIRST_CONDITION){ 
+    Log.info("$FIRST_CONDITION setup, executed for test with annotation @SetUp(FIRST_CONDITION)")  
+}
 
 @SetUp(FIRST_CONDITION)
 @Test
@@ -92,7 +97,7 @@ This rule allows you to specify lambdas which will be definitely invoked after a
 
 ### Postcondition for all tests
 
-Add lambda to `TearDownRule` without any string key
+Add lambda to `TearDownRule` without any string key and it will be executed after each test in class.
 
 ```kotlin
 open val tearDownRule = TearDownRule()
@@ -106,7 +111,9 @@ open val tearDownRule = TearDownRule()
 2. add `@TearDown` annotation with specified key to desired test
 
 ```kotlin
-tearDownRule.add (LAST_CONDITION){ Log.info("$LAST_CONDITION tearDown, executed for test with annotation @TearDown(LAST_CONDITION)")  }
+tearDownRule.add (LAST_CONDITION){ 
+    Log.info("$LAST_CONDITION tearDown, executed for test with annotation @TearDown(LAST_CONDITION)")  
+}
 
 @TearDown(LAST_CONDITION)
 @Test
