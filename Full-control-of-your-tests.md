@@ -31,6 +31,17 @@ abstract class BaseTest {
     open val ruleSequence = RuleSequence(setupRule)
 }
 ```
+It's better to add rules in subclasses inside `init` section.
+```kotlin
+class DemoTest : BaseTest() {
+    private val activityRule = ActivityScenarioRule(MainActivity::class.java)
+
+    init {
+        ruleSequence.addLast(activityRule)
+    }
+}
+```
+**Note**: while using `RuleSequence`(as it was with `RuleChain`) you don't need to specify `@get:Rule` annotation for other rules. 
 
 Full code sample:
 - [BaseTest](https://github.com/alex-tiurin/ultron/blob/master/sample-app/src/androidTest/java/com/atiurin/sampleapp/tests/BaseTest.kt)
@@ -57,20 +68,55 @@ open val setupRule = SetUpRule()
 ### Precondition for specific test
 
 1. add lambda with string key to `SetUpRule`
-2. add setup annotation with specified key to desired test
+2. add `@SetUp` annotation with specified key to desired test
 
 ```kotlin
-setupRule.addSetUp (FIRST_CONDITION){ Log.info("$FIRST_CONDITION setup, executed for test with annotation @SetUp(FIRST_CONDITION)")  }
+setupRule.add(FIRST_CONDITION){ Log.info("$FIRST_CONDITION setup, executed for test with annotation @SetUp(FIRST_CONDITION)")  }
 
 @SetUp(FIRST_CONDITION)
 @Test
-fun friendsItemCheck() {
-    FriendsListPage.assertStatus("Janice", "Oh. My. God")
+fun someTest() {
+    // some test steps
 }
 ```
 
-**Attention** dont forget to add `SetUpRule` to `RuleSequence`
+**Attention**: dont forget to add `SetUpRule` to `RuleSequence`
 
 ```kotlin
 ruleSequence.add(setupRule)
+```
+
+## TearDownRule 
+
+This rule allows you to specify lambdas which will be definitely invoked after a test is finished.
+
+### Postcondition for all tests
+
+Add lambda to `TearDownRule` without any string key
+
+```kotlin
+open val tearDownRule = TearDownRule()
+    .add {
+        AccountManager(InstrumentationRegistry.getInstrumentation().targetContext).logout()
+    }
+```
+### Postcondition for specific test
+
+1. add lambda with string key to `TearDownRule`
+2. add `@TearDown` annotation with specified key to desired test
+
+```kotlin
+tearDownRule.add (LAST_CONDITION){ Log.info("$LAST_CONDITION tearDown, executed for test with annotation @TearDown(LAST_CONDITION)")  }
+
+@TearDown(LAST_CONDITION)
+@Test
+fun someTest() {
+    // some test steps
+}
+```
+
+**Attention**: dont forget to add `TearDownRule` to `RuleSequence`
+
+```kotlin
+ruleSequence.addLast(tearDownRule)
 ```
