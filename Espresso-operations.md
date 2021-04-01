@@ -108,7 +108,7 @@ object SomePage : Page<SomePage>() {
 ```
 ## Boolean operation result
 
-There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it resonable to specify custom timeout for some operations.
+There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it reasonable to specify custom timeout for some operations.
 
 ```kotlin
 val isButtonDisplayed = withId(R.id.button).isSuccess { withTimeout(2_000).isDisplayed() }
