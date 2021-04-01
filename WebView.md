@@ -87,6 +87,16 @@ It has only 2 usable methods
 getElements(): List<UltronWebElement>
 getSize(): Int
 ```
+## Boolean operation result
+
+There is `isSuccess` method that allows us to get the result of any operation as boolean value. In case of false it could be executed to long (5 sec by default). So it reasonable to specify custom timeout for some operations.
+
+```kotlin
+val isWebElementExist = xpath("some_xpath").isSuccess { withTimeout(2_000).exists() }
+if (isWebElementExist) {
+    //do some reasonable actions
+}
+```
 ## Best practice
 
 Specify web elements as properties of PageObject class. 
