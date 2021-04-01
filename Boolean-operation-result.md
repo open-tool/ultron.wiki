@@ -4,7 +4,7 @@ While using the **Ultron** framework you always can get the result of any operat
 object SomePage : Page<SomePage>{
     private val espressoElement = withId(R.id.espressoId)
     private val espressoWebViewElement = id("webButton")
-    private val uiautomatorElement = by(R.id.uiatomatorId)
+    private val uiautomatorElement = byResId(R.id.uiatomatorId)
 }
 ```
 All these elements have `isSuccess` method that allows us to get boolean result. In case of false it could be executed to long (5 sec by default). So it reasonable to specify custom timeout for some operations.
