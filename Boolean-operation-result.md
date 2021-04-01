@@ -3,7 +3,7 @@ While using the **Ultron** framework you always can get the result of any operat
 ```kotlin
 object SomePage : Page<SomePage>{
     private val espressoElement = withId(R.id.espressoId)
-    private val espressoWebViewElement = id("webButton")
+    private val espressoWebViewElement = xpath("some_xpath")
     private val uiautomatorElement = byResId(R.id.uiatomatorId)
 }
 ```
