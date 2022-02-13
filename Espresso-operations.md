@@ -31,6 +31,11 @@ swipeDown()
 scrollTo()
 perform(viewAction: ViewAction)          // execute custom espresso action as Ultron one
 
+//------ get View property actions ------ 
+getText() : String?
+getContentDescription() : String?
+getDrawable() : Drawable?
+
 //------ assertions ------ 
 isDisplayed()
 isNotDisplayed()
@@ -58,6 +63,8 @@ hasContentDescription(resourceId: Int)
 hasContentDescription(charSequenceMatcher: Matcher<CharSequence>) 
 contentDescriptionContains(text: String)
 assertMatches(condition: Matcher<View>) // execute custom espresso assertion as Ultron one
+hasDrawable(@DrawableRes resourceId: Int)
+hasAnyDrawable()
 
 //------ general ------ 
 withTimeout(timeoutMs: Long)            // set custom timeout for operations
@@ -189,3 +196,13 @@ Finally you are able to use this custom operation
 ```kotlin
 withId(R.id.text_input).appendText("some text to append")
 ```
+
+## Get any property of any View
+
+There are several build in methods that extends `Matcher<View>, ViewInteraction, DataInteraction`:
+```kotlin
+getText() : String?
+getContentDescription() : String?
+getDrawable() : Drawable?
+```
+And you are able to get any other property. There is an example how it could be done - [GetTextAction](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/custom/espresso/action/GetTextAction.kt)
