@@ -31,10 +31,12 @@ object FriendsListPage : Page<FriendsListPage>() {
 
 ```kotlin
 // ----- assertions -----
-assertEmpty()                                 //Asserts RecyclerView has no item
-assertSize(expected: Int)                     //Asserts RecyclerView list has [expected] items count during
+assertEmpty()                                 // Asserts RecyclerView has no item
+assertSize(expected: Int)                     // Asserts RecyclerView list has [expected] items count during
 assertHasItemAtPosition(position: Int)        // Asserts RecyclerView list has item at [position]
 assertMatches(matcher: Matcher<View>)         // Assert RecyclerView matches custom condition
+assertItemNotExist(matcher: Matcher<View>, timeoutMs: Long) // watch java doc to understand how it works
+assertItemNotExistImmediately(matcher: Matcher<View>, timeoutMs: Long)
 isDisplayed()
 isNotDisplayed()
 doesNotExist()
@@ -65,6 +67,7 @@ getItem(position: Int): T
 getFirstItem(): T 
 getLastItem(): T
 
+// ----- in case it's impossible to define unique matcher for `UltronRecyclerViewItem` -----
 getItemMatched(matcher: Matcher<View>, index: Int): T
 getFirstItemMatched(matcher: Matcher<View>): T
 getLastItemMatched(matcher: Matcher<View>): T
