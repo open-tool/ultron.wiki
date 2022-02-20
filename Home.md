@@ -6,6 +6,7 @@ Ultron has a lot of cool features.
 * [Easiest interaction with RecyclerView lists?](https://github.com/alex-tiurin/ultron/wiki/RecyclerView)
 * [Listeners](https://github.com/alex-tiurin/ultron/wiki/Listeners)
 * [RuleSequence + SetUps & TearDowns for tests = full control under your tests](https://github.com/alex-tiurin/ultron/wiki/Full-control-of-your-tests) 
+* [Add your SetUps and TearDowns to Allure report](https://github.com/alex-tiurin/ultron/wiki/Add-your-SetUps-and-TearDowns-to-Allure-report)
 * [Operation result as a boolean value](https://github.com/alex-tiurin/ultron/wiki/Boolean-operation-result)
 * Handle a detailed result of any operation
 * How to extend operations with you custom action or assertion? 
