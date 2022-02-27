@@ -47,30 +47,30 @@ hasContentDescription(resourceId: Int)
 hasContentDescription(charSequenceMatcher: Matcher<CharSequence>)
 contentDescriptionContains(text: String)
 // ----- item providers for simple UltronRecyclerViewItem -----
-// all item provider methods has param [autoScroll: Boolean = true]. It's shown only once but all of them has it
-item(matcher: Matcher<View>, autoScroll: Boolean = true): UltronRecyclerViewItem 
-item(position: Int): UltronRecyclerViewItem 
-firstItem(): UltronRecyclerViewItem
-lastItem(): UltronRecyclerViewItem
+// all item provider methods has params [autoScroll: Boolean = true, scrollOffset: Int = 0]. It's shown only once but all of them has it
+item(matcher: Matcher<View>, autoScroll: Boolean = true, scrollOffset: Int = 0): UltronRecyclerViewItem 
+item(position: Int, ..): UltronRecyclerViewItem 
+firstItem(..): UltronRecyclerViewItem
+lastItem(..): UltronRecyclerViewItem
 
 // Sometimes it is impossible to provide unique matcher for RecyclerView item
 // There is a set of methods to access not unique items by matcher and index
 // index is a value from 0 to lastIndex of matched items
 itemMatched(matcher: Matcher<View>, index: Int): UltronRecyclerViewItem
-firstItemMatched(matcher: Matcher<View>): UltronRecyclerViewItem
-lastItemMatched(matcher: Matcher<View>): UltronRecyclerViewItem
+firstItemMatched(matcher: Matcher<View>, ..): UltronRecyclerViewItem
+lastItemMatched(matcher: Matcher<View>, ..): UltronRecyclerViewItem
 
 // ----- item providers for UltronRecyclerViewItem subclasses -----
 // following methods return a generic type T which is a subclass of UltronRecyclerViewItem
-getItem(matcher: Matcher<View>, autoScroll: Boolean = true): T  
-getItem(position: Int): T  
-getFirstItem(): T 
-getLastItem(): T
+getItem(matcher: Matcher<View>, autoScroll: Boolean = true, scrollOffset: Int = 0): T  
+getItem(position: Int, ..): T  
+getFirstItem(..): T 
+getLastItem(..): T
 
 // ----- in case it's impossible to define unique matcher for `UltronRecyclerViewItem` -----
-getItemMatched(matcher: Matcher<View>, index: Int): T
-getFirstItemMatched(matcher: Matcher<View>): T
-getLastItemMatched(matcher: Matcher<View>): T
+getItemMatched(matcher: Matcher<View>, index: Int, ..): T
+getFirstItemMatched(matcher: Matcher<View>, ..): T
+getLastItemMatched(matcher: Matcher<View>, ..): T
 ```
 ## UltronRecyclerViewItem
 
@@ -143,4 +143,40 @@ object FriendsListPage : Page<FriendsListPage>() {
         getListItem(name).status.hasText(status).isDisplayed()
     }
 }
+```
+
+`UltronRecyclerViewItem` api
+
+```kotlin
+//actions 
+scrollToItem(offset: Int = 0)
+click()
+longClick()
+doubleClick()
+swipeUp()
+swipeDown()
+swipeLeft()
+swipeRight()
+perform(viewAction: ViewAction)
+
+//assertions
+isDisplayed()
+isNotDisplayed()
+isCompletelyDisplayed()
+isDisplayingAtLeast(percentage: Int)
+isClickable()
+isNotClickable()
+isEnabled()
+isNotEnabled()
+assertMatches(condition: Matcher<View>)
+hasContentDescription(contentDescription: String)
+hasContentDescription(resourceId: Int)
+hasContentDescription(charSequenceMatcher: Matcher<CharSequence>)
+contentDescriptionContains(text: String)
+
+//general
+getViewHolder(): RecyclerView.ViewHolder?
+getChild(childMatcher: Matcher<View>): Matcher<View> //return matcher to a child element
+withTimeout(timeoutMs: Long) //set custom timeout for the next operation
+withResultHandler(..) // allows you to process action on item by your own way
 ```
