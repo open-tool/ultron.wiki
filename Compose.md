@@ -1,4 +1,7 @@
-Android compose test looks smth like this:
+## Android compose testing API
+
+Typical android test looks smth like this:
+
 ```kotlin
 class MyComposeTest {
     @get:Rule
@@ -13,9 +16,11 @@ class MyComposeTest {
 ```
 You can read more aboit it [here](https://developer.android.com/jetpack/compose/testing)
 
-So, all compose api is provided by **composeTestRule**. It's definitely uncomfortable. Moreover in case your UI loading takes some time, e.g. in integration test, an assertion or an action fails.
+So, all compose testing APIs are provided by `composeTestRule`. It's definitely uncomfortable. Moreover, in case your UI loading takes some time, e.g. in integration test, an assertion or an action fails.
 
-_**Ultron**_ compose framework solves all these problems and do a lot more.
+_**Ultron**_ framework solves all these problems and do a lot more.
+
+## Ultron compose
 
 Just create compose rule using Ultron static method
 
@@ -23,7 +28,7 @@ Just create compose rule using Ultron static method
 @get:Rule
 val composeTestRule = createUltronComposeRule<YourActivity>()
 ```
-After that you're able to perform stable compose operations in **ANY** class. Just create a `SemanticsMatcher`. e.g.
+After that you're able to perform stable compose operations in **ANY** class. Just create a `SemanticsMatcher`(like `hasTestTag("smth")`) and call an operation on it. e.g.
 ```kotlin
 hasTestTag("Continue").click()
 hasText("Welcome").assertIsDisplayed()
@@ -31,30 +36,9 @@ hasText("Welcome").assertIsDisplayed()
 
 `SemanticsMatcher` object is used in android compose testing framework to find a target node to interact with.
 
-## Best practice
+## Ultron  compose API 
 
-Specify page elements as properties of PageObject class. 
-
-```kotlin
-object SomePage : Page<SomePage>() {
-    private val button = hasTestTag(ComposeTestTags.button)
-    private val eventStatus = hasTestTag(ComposeTestTags.eventStatus)
-}
-```
-
-Here `ComposeTestTags` could be an object that stores testTag constants.
-
-Use this properties in page steps
-```kotlin
-object SomePage : Page<SomePage>() {
-    //page elements
-    fun someUserStepOnPage(expectedEventText: String){
-         button.click()
-         eventStatus.assertTextContains(expectedEventText)
-    }
-}
-```
-## Ultron supports standart compose API and provides additional operations.
+The framework provides an extended API for compose UI testing.
 ```kotlin
 //actions
 fun click(option: ClickOption? = null)
@@ -147,5 +131,63 @@ fun assertWidthIsEqualTo(expectedWidth: Dp)
 fun assertMatches(matcher: SemanticsMatcher, messagePrefixOnError: (() -> String)? = null) 
 ```
 
+## Best practice
 
+Specify page elements as properties of PageObject class. 
 
+```kotlin
+object SomePage : Page<SomePage>() {
+    private val button = hasTestTag(ComposeTestTags.button)
+    private val eventStatus = hasTestTag(ComposeTestTags.eventStatus)
+}
+```
+
+Here `ComposeTestTags` could be an object that stores testTag constants.
+
+Use this properties in page steps
+```kotlin
+object SomePage : Page<SomePage>() {
+    //page elements
+    fun someUserStepOnPage(expectedEventText: String) = apply {
+         button.click()
+         eventStatus.assertTextContains(expectedEventText)
+    }
+}
+```
+
+## Ultron compose LazyColumn/LazyRow API
+
+It's pretty much familiar with `UltronRecyclerView` approach. The difference is in internal structure of `RecyclerView `and `LazyColumn/LazyRow`.
+Due to implementation features of LazyColumn/LazyRow we can't predict where matched item is located in list without scrolling (actually we can but it takes additional efforts from development)
+
+Before we go forward we need to clarify some terms:
+
+- ComposeList - list of some items. It's typically implemented in application as LazyColumnt or LazyRow. Ultron has a class that wraps an interaction with list - `UltronComposeList`. 
+- ComposeListItem - single item of ComposeList (there is a class `UltronComposeListItem`)
+- ComposeListItemChild - child element of ComposeListItem (just a term, there is no special class to work with child elements). So _ComposeListItemChild_ could be considered as a simple compose node.
+
+![lazyColumn](https://user-images.githubusercontent.com/12834123/188237127-32e501ca-ae8b-4cd4-8114-e3e17843dc55.PNG)
+
+## UltronComposeList
+
+Create an instance of `UltronComposeList` by calling a method `composeList(..)`
+
+```kotlin
+composeList(hasTestTag(contactsListTestTag)).assertNotEmpty()
+```
+### _Best practice_ - define `UltronComposeList` object as page class property
+
+```kotlin
+object ContactsListPage : Page<ContactsListPage >() {
+   val lazyList = composeList(hasContentDescription(contactsListContentDesc))
+    fun someStep(){
+        lazyList.assertNotEmpty() 
+        lazyList.assertContentDescriptionEquals(contactsListContentDesc)
+    }
+}
+```
+
+`UltronComposeList` API
+```kotlin
+
+```
