@@ -155,7 +155,7 @@ object SomePage : Page<SomePage>() {
 }
 ```
 
-## Ultron compose LazyColumn/LazyRow API
+## Ultron compose LazyColumn/LazyRow
 
 It's pretty much familiar with `UltronRecyclerView` approach. The difference is in internal structure of `RecyclerView `and `LazyColumn/LazyRow`.
 Due to implementation features of LazyColumn/LazyRow we can't predict where matched item is located in list without scrolling (actually we can but it takes additional efforts from development)
@@ -189,5 +189,92 @@ object ContactsListPage : Page<ContactsListPage >() {
 
 `UltronComposeList` API
 ```kotlin
+withTimeout(timeoutMs: Long) // defines a timeout for all operations 
+//assertions
+fun assertIsDisplayed() 
+fun assertIsNotDisplayed()
+fun assertExists() 
+fun assertDoesNotExist()
+fun assertContentDescriptionEquals(vararg expected: String)
+fun assertContentDescriptionContains(expected: String, option: ContentDescriptionContainsOption? = null)
+fun assertNotEmpty()
+fun assertEmpty()
+fun assertVisibleItemsCount(expected: Int) 
 
+//item providers for simple UltronComposeListItem
+fun item(matcher: SemanticsMatcher): UltronComposeListItem
+fun visibleItem(index: Int): UltronComposeListItem
+fun firstVisibleItem(): UltronComposeListItem
+fun lastVisibleItem(): UltronComposeListItem
+
+// ----- item providers for UltronComposeListItem subclasses -----
+// following methods return a generic type T which is a subclass of UltronComposeListItem
+fun getItem(matcher: SemanticsMatcher): T
+fun getVisibleItem(index: Int): T
+fun getFirstVisibleItem(): T 
+fun getLastVisibleItem(): T
+
+//interaction provider
+visibleChild(matcher: SemanticsMatcher)  // provides an interaction on visible matched item
+
+//actions
+fun getVisibleItemsCount(): Int
+fun scrollToNode(itemMatcher: SemanticsMatcher)
+fun scrollToIndex(index: Int) 
+fun scrollToKey(key: Any)
+/**
+* Provide a scope with references to list SemanticsNode and SemanticsNodeInteraction.
+* It is possible to evaluate any action or assertion on this node.
+*/
+fun <T> performOnList(block: (SemanticsNode, SemanticsNodeInteraction) -> T): T
+```
+### useUnmergedTree 
+It is really important to understand the difference btwn merged and unmerged tree. There is a property `useUnmergedTree` that defines a behaviour.
+```kotlin
+composeList(hasTestTag(contactsListTestTag), useUnmergedTree = false)
+```
+
+- By default `UltronComposeList` uses unmerged tree (`useUnmergedTree = true`). All child elements contain info in seperate nodes.
+- In case we use merged tree (`useUnmergedTree = false`) all child elements of item is merged to single node. So you're not able to identify a text value of concrete child. 
+
+Why it's important? Cause you need to use different SemanticsMatchers to find appropriate child.
+
+```kotlin
+mergedTreeList.item(hasText(contact.name)) // contact.name could be placed in wrong child
+unmergedList.item(hasAnyDescendant(hasText(contact.name) and hasTestTag(contactNameTestTag))) //it's longer but certainly provides target node
+```
+## UltronComposeListItem
+`UltronComposeList` provides an access to `UltronComposeListItem`
+
+There is a set of methods to create `UltronComposeListItem`. It's listed upper in `UltronComposeList` api. 
+
+### Simple UltronComposeListItem
+
+If you don't need to interact with item child just use methods like  `item`, `visibleItem`, `firstVisibleItem`, `lastVisibleItem`
+```kotlin
+listWithMergedTree.item(hasText(contact.name)).assertTextContains(contact.name)
+listWithMergedTree.firstVisibleItem()
+    .assertIsDisplayed()
+    .assertTextContains(contact.name)
+    .assertTextContains(contact.status)
+```
+You don't need to worry about scroll to item. It's executed automatically.
+
+### Complex UltronComposeListItem with children
+
+It's often required to interact with item child. The best solution will be to describe children as properties of UltronComposeListItem subclass.
+```kotlin
+class ComposeFriendListItem : UltronComposeListItem(){
+    val name by lazy { getChild(hasTestTag(contactNameTestTag)) }
+    val status by lazy { getChild(hasTestTag(contactStatusTestTag)) }
+}
+```
+**Note: you have to use lazy initialisation here.**
+
+Now you're able to get `ComposeFriendListItem` object using methods `getItem`, `getVisibleItem`, `getFirstVisibleItem`, `getLastVisibleItem`
+
+```kotlin
+lazyList.getFirstVisibleItem<ComposeFriendListItem>()
+lazyList.getVisibleItem<ComposeFriendListItem>(index)
+lazyList.getItem<ComposeFriendListItem>(hasTestTag(..))
 ```
