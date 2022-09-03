@@ -190,8 +190,7 @@ object ContactsListPage : Page<ContactsListPage >() {
     }
 }
 ```
-
-`UltronComposeList` API
+## `UltronComposeList` API
 ```kotlin
 withTimeout(timeoutMs: Long) // defines a timeout for all operations 
 //assertions
@@ -232,6 +231,7 @@ fun scrollToKey(key: Any)
 */
 fun <T> performOnList(block: (SemanticsNode, SemanticsNodeInteraction) -> T): T
 ```
+
 ### useUnmergedTree 
 It is really important to understand the difference btwn merged and unmerged tree. There is a property `useUnmergedTree` that defines a behaviour.
 ```kotlin
@@ -247,12 +247,13 @@ Why it's important? Cause you need to use different SemanticsMatchers to find ap
 mergedTreeList.item(hasText(contact.name)) // contact.name could be placed in wrong child
 unmergedList.item(hasAnyDescendant(hasText(contact.name) and hasTestTag(contactNameTestTag))) //it's longer but certainly provides target node
 ```
+
 ## UltronComposeListItem
 `UltronComposeList` provides an access to `UltronComposeListItem`
 
 There is a set of methods to create `UltronComposeListItem`. It's listed upper in `UltronComposeList` api. 
 
-### Simple UltronComposeListItem
+### Simple `UltronComposeListItem`
 
 If you don't need to interact with item child just use methods like  `item`, `visibleItem`, `firstVisibleItem`, `lastVisibleItem`
 ```kotlin
@@ -264,7 +265,7 @@ listWithMergedTree.firstVisibleItem()
 ```
 You don't need to worry about scroll to item. It's executed automatically.
 
-### Complex UltronComposeListItem with children
+### Complex `UltronComposeListItem` with children
 
 It's often required to interact with item child. The best solution will be to describe children as properties of UltronComposeListItem subclass.
 ```kotlin
@@ -310,3 +311,4 @@ object ComposeListPage : Page<ComposeListPage>() {
 
 ## `UltronComposeListItem` API
 
+It's pretty much the same as [simple node api](https://github.com/open-tool/ultron/wiki/Compose#ultron--compose-api), but extends it mostly for internal features.
