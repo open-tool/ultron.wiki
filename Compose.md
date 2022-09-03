@@ -40,6 +40,9 @@ hasText("Welcome").assertIsDisplayed()
 
 The framework provides an extended API for compose UI testing.
 ```kotlin
+//config
+fun withTimeout(timeoutMs: Long)  // to change an operation timeout from default one
+fun withResultHandler(resultHandler: (ComposeOperationResult<UltronComposeOperation>) -> Unit) // provide a scope to modify operation result processing
 //actions
 fun click(option: ClickOption? = null)
 fun clickCenterLeft(option: ClickOption? = null)
@@ -131,9 +134,9 @@ fun assertWidthIsEqualTo(expectedWidth: Dp)
 fun assertMatches(matcher: SemanticsMatcher, messagePrefixOnError: (() -> String)? = null) 
 ```
 
-## Best practice
+### _Best practice_ - Compose PageObject pattern
 
-Specify page elements as properties of PageObject class. 
+Specify page elements as properties of Page class
 
 ```kotlin
 object SomePage : Page<SomePage>() {
@@ -145,6 +148,7 @@ object SomePage : Page<SomePage>() {
 Here `ComposeTestTags` could be an object that stores testTag constants.
 
 Use this properties in page steps
+
 ```kotlin
 object SomePage : Page<SomePage>() {
     //page elements
@@ -278,3 +282,31 @@ lazyList.getFirstVisibleItem<ComposeFriendListItem>()
 lazyList.getVisibleItem<ComposeFriendListItem>(index)
 lazyList.getItem<ComposeFriendListItem>(hasTestTag(..))
 ```
+
+### _Best practice_ - add a method to `Page` class that returns `UltronComposeListItem` subclass
+
+Mark such methods with `private` visibility modifier. e.g. `getContactItem`
+```kotlin
+object ComposeListPage : Page<ComposeListPage>() {
+    private val lazyList = composeList(hasContentDescription(contactsListContentDesc))
+    private fun getContactItem(contact: Contact): ComposeFriendListItem = lazyList.getItem(hasTestTag(contact.id))
+
+    class ComposeFriendListItem : UltronComposeListItem(){
+        val name by lazy { getChild(hasTestTag(contactNameTestTag)) }
+        val status by lazy { getChild(hasTestTag(contactStatusTestTag)) }
+    }
+}
+```
+Use `getContactItem` in `Page` steps like `assertContactStatus`
+```kotlin
+object ComposeListPage : Page<ComposeListPage>() {
+    private fun getContactItem(contact: Contact): ComposeFriendListItem = lazyList.getItem(hasTestTag(contact.id))
+    ...
+    fun assertContactStatus(contact: Contact) = apply {
+         getContactItem(contact).status.assertTextEquals(contact.status)
+    }
+}
+```
+
+## `UltronComposeListItem` API
+
