@@ -36,7 +36,7 @@ hasText("Welcome").assertIsDisplayed()
 
 `SemanticsMatcher` object is used in android compose testing framework to find a target node to interact with.
 
-## Ultron  compose API 
+## Ultron  compose API
 
 The framework provides an extended API for compose UI testing.
 ```kotlin
@@ -166,7 +166,7 @@ Due to implementation features of LazyColumn/LazyRow we can't predict where matc
 
 Before we go forward we need to clarify some terms:
 
-- ComposeList - list of some items. It's typically implemented in application as LazyColumnt or LazyRow. Ultron has a class that wraps an interaction with list - `UltronComposeList`. 
+- ComposeList - list of some items. It's typically implemented in application as LazyColumnt or LazyRow. Ultron has a class that wraps an interaction with list - `UltronComposeList`.
 - ComposeListItem - single item of ComposeList (there is a class `UltronComposeListItem`)
 - ComposeListItemChild - child element of ComposeListItem (just a term, there is no special class to work with child elements). So _ComposeListItemChild_ could be considered as a simple compose node.
 
@@ -232,14 +232,14 @@ fun scrollToKey(key: Any)
 fun <T> performOnList(block: (SemanticsNode, SemanticsNodeInteraction) -> T): T
 ```
 
-### useUnmergedTree 
+### useUnmergedTree
 It is really important to understand the difference btwn merged and unmerged tree. There is a property `useUnmergedTree` that defines a behaviour.
 ```kotlin
 composeList(hasTestTag(contactsListTestTag), useUnmergedTree = false)
 ```
 
 - By default `UltronComposeList` uses unmerged tree (`useUnmergedTree = true`). All child elements contain info in seperate nodes.
-- In case we use merged tree (`useUnmergedTree = false`) all child elements of item is merged to single node. So you're not able to identify a text value of concrete child. 
+- In case we use merged tree (`useUnmergedTree = false`) all child elements of item is merged to single node. So you're not able to identify a text value of concrete child.
 
 Why it's important? Cause you need to use different SemanticsMatchers to find appropriate child.
 
@@ -251,7 +251,7 @@ unmergedList.item(hasAnyDescendant(hasText(contact.name) and hasTestTag(contactN
 ## UltronComposeListItem
 `UltronComposeList` provides an access to `UltronComposeListItem`
 
-There is a set of methods to create `UltronComposeListItem`. It's listed upper in `UltronComposeList` api. 
+There is a set of methods to create `UltronComposeListItem`. It's listed upper in `UltronComposeList` api.
 
 ### Simple `UltronComposeListItem`
 
@@ -312,3 +312,66 @@ object ComposeListPage : Page<ComposeListPage>() {
 ## `UltronComposeListItem` API
 
 It's pretty much the same as [simple node api](https://github.com/open-tool/ultron/wiki/Compose#ultron--compose-api), but extends it mostly for internal features.
+
+
+## Extend framework with your own compose operations
+
+Under the hood all Ultron compose operations are described in `UltronComposeSemanticsNodeInteraction` class. That is why you just need to extend this class using [kotlin extension function](https://kotlinlang.org/docs/extensions.html), e.g.
+
+```kotlin
+//new semantic matcher for assertion
+fun hasProgress(value: Float): SemanticsMatcher = SemanticsMatcher.expectValue(GetProgress, value)
+
+//add new operation
+fun UltronComposeSemanticsNodeInteraction.assertProgress(expected: Float) = apply {
+    executeOperation(
+        operationBlock = { semanticsNodeInteraction.assert(hasProgress(expected)) },
+        name = "Assert '${semanticsNodeInteraction.getDescription()}' has progress $expected",
+        description = "Compose assertProgress = $expected in '${semanticsNodeInteraction.getDescription()}' during $timeoutMs ms",
+    )
+}
+
+//extend SemanticsMatcher with your new operation
+fun SemanticsMatcher.assertProgress(expected: Float) = UltronComposeSemanticsNodeInteraction(this).assertProgress(expected)
+```
+How to use
+```kotlin
+val progress = 0.7f
+hasTestTag(ComposeElementsActivity.progressBar).setProgress(progress).assertProgress(progress)
+```
+You may ask what is `GetProgress`?
+
+This is a feature of Compose framework. It's available to extend you app with custom SemanticsPropertyKey. Define it in app and assert it in tests.
+
+```kotlin
+//application code
+@Composable
+fun LinearProgressBar(statusState: MutableState<String>){
+    val progressState = remember {
+        mutableStateOf(0f)
+    }
+    LinearProgressIndicator(progress = progressState.value, modifier =
+    Modifier
+        .semantics {
+            testTag = ComposeElementsActivity.progressBar
+            setProgress { value ->
+                progressState.value = value
+                statusState.value = "set progress $value"
+                true
+            }
+            progressBarRangeInfo = ProgressBarRangeInfo(progressState.value, 0f..progressState.value, 100)
+        }
+        .getProgress(progressState.value)
+        .progressSemantics()
+    )
+}
+
+val GetProgress = SemanticsPropertyKey<Float>("ProgressValue")
+var SemanticsPropertyReceiver.getProgress by GetProgress
+
+fun Modifier.getProgress(progress: Float): Modifier {
+    return semantics { getProgress = progress }
+}
+```
+
+
