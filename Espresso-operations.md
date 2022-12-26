@@ -194,6 +194,7 @@ Finally you are able to use this custom operation
 ```kotlin
 withId(R.id.text_input).appendText("some text to append")
 ```
+View sample code [UltronEspressoExt](https://github.com/open-tool/ultron/blob/master/sample-app/src/androidTest/java/com/atiurin/sampleapp/framework/ultronext/UltronEspressoExt.kt)
 
 ## Get any property of any View
 
