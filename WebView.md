@@ -1,8 +1,8 @@
-There are 3 different objects to interact with. 
+There are 3 different objects to interact with.
 
 * `UltronWebDocument` - wraps operations with WebView DOM document (execute JS script and etc).
 * `UltronWebElement` - represents a DOM element. Provides operations with element (`webClick`, `replaceText`, `exists` etc)
-* `UltronWebElements` - represents a list of similar WebElements. 
+* `UltronWebElements` - represents a list of similar WebElements.
 
 ## How to use?
 
@@ -99,7 +99,7 @@ if (isWebElementExist) {
 ```
 ## Best practice
 
-Specify web elements as properties of PageObject class. 
+Specify web elements as properties of PageObject class.
 
 ```kotlin
 object WebViewPage : Page<WebViewPage>() {
@@ -121,4 +121,35 @@ object WebViewPage : Page<WebViewPage>() {
 }
 ```
 
+## Extend framework with your own Web operations
 
+Under the hood all espresso Ultron web operations are described in `UltronWebElement` class. That is why you just need to extend this class using [kotlin extension function](https://kotlinlang.org/docs/extensions.html), e.g.
+```kotlin
+// add action on wenView
+fun UltronWebElement.appendText(text: String) = apply {
+        executeOperation(
+            getUltronWebActionOperation (
+                webInteractionBlock = {
+                    webInteractionBlock().perform(DriverAtoms.webKeys(text))
+                },
+                name = "WebElement(${locator.type} = '$value') appendText '$text'",
+                description = "WebElement(${locator.type} = '$value') appendText '$text' during $timeoutMs ms"
+            )
+        )
+    }
+```
+
+Use it like
+```kotlin
+id("text_input").appendText("some text")
+```
+In case you need to add some assertion use `getUltronWebAssertionOperation()` instead of `getUltronWebActionOperation()`
+
+```kotlin
+// add action on wenView
+fun UltronWebElement.appendText(text: String) = apply {
+        executeOperation(
+            getUltronWebAssertionOperation (...)
+        )
+    }
+```
