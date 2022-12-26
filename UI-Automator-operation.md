@@ -42,7 +42,7 @@ byResId(R.id.last_event_status).replaceText("Ultron").hasText("Ultron")
 
 The last one looks a little bit better :)
 
-`byResId(R.id.button1)` actually returns `UltronUiObject2`. 
+`byResId(R.id.button1)` actually returns `UltronUiObject2`.
 
 While the framework tries to execute UI Automator operation it catches a list of specified exceptions and tries to repeat operation during timeout (5 sec by default). Ofcourse, you are able to customise the list of processed exceptions. It is also available to specify custom timeout for any operation. It's explained below how to configure this part of framework.
 
@@ -141,7 +141,7 @@ It has all methods of standart UiObject and also provide a lot of new features. 
 
 ## Best practice
 
-Specify page elements as properties of PageObject class. 
+Specify page elements as properties of PageObject class.
 
 ```kotlin
 object SomePage : Page<SomePage>() {
@@ -195,24 +195,15 @@ if (isButtonDisplayed) {
 ## Extend framework with your own action and assertion
 
 ```kotlin
-// actually it is not required to create custom  UltronOperationType, but could be useful later
-enum class CustomUltronOperations : UltronOperationType {
-    ADD_TEXT_PREFIX 
-}
-// add extension function to UltronUiObject2 that calls `executeAction`
-fun UltronUiObject2.addPrefixText(prefix: String) = apply {
-    executeAction(
-        actionBlock = {
-            val initialText = uiObject2ProviderBlock()!!.text
-            uiObject2ProviderBlock()!!.text = prefix + initialText
-        },
-        name = "Add text prefix '$prefix' to $selectorDesc",
-        type = CustomUltronOperations.ADD_TEXT_PREFIX,
-        description = "UiObject2 action '${CustomUltronOperations.ADD_TEXT_PREFIX}' '$prefix' to $selectorDesc during $timeoutMs ms",
-        timeoutMs = timeoutMs,
-        resultHandler = resultHandler
-    )
-}
+//actually, UltronUiObject2 already has the same method addText
+// this is just an example of how to extend UltronUiObject2
+fun UltronUiObject2.appendText(appendText: String) = apply {
+        executeAction(
+            actionBlock = { uiObject2ProviderBlock()!!.text += appendText },
+            name = "AppendText '$appendText' to $selectorDesc",
+            description = "UiObject2 action '${UiAutomatorActionType.ADD_TEXT}' $selectorDesc appendText '$appendText' during $timeoutMs ms"
+        )
+    }
 // use new ability as native one
 object SomePage : Page<SomePage>() {
     private val search = byResId(R.id.search)  
@@ -224,26 +215,25 @@ object SomePage : Page<SomePage>() {
 The same easy way to add custom assertion
 
 ```kotlin
+// actually it is not required to create custom  UltronOperationType, but could be useful later
 enum class CustomUltronOperations : UltronOperationType {
-    ADD_TEXT_PREFIX, ASSERT_HAS_ANY_CHILD
+    ASSERT_HAS_ANY_CHILD
 }
 // add extension function to UltronUiObject2 that calls `executeAssertion`
 fun UltronUiObject2.assertHasAnyChild() = apply {
     executeAssertion(
-            assertionBlock = { uiObject2ProviderBlock()!!.childCount > 0 },
-            name = "Assert $selectorDesc has any child",
-            type = CustomUltronOperations.ASSERT_HAS_ANY_CHILD,
-            description = "UiObject2 assertion '${CustomUltronOperations.ASSERT_HAS_ANY_CHILD}' of $selectorDesc during $timeoutMs ms",
-            timeoutMs = timeoutMs,
-            resultHandler = resultHandler
+        assertionBlock = { uiObject2ProviderBlock()!!.childCount > 0 },
+        name = "Assert $selectorDesc has any child",
+        type = CustomUltronOperations.ASSERT_HAS_ANY_CHILD,
+        description = "UiObject2 assertion '${CustomUltronOperations.ASSERT_HAS_ANY_CHILD}' of $selectorDesc during $timeoutMs ms"
     )
 }
 // use new ability as native one
 object SomePage : Page<SomePage>() {
-    private val searchResult = byResId(R.id.search_result)  
+    private val searchResult = byResId(R.id.search_result)
     fun someUserStep(prefixText: String){
-         search.addPrefixText(prefix)
-         searchResult.assertHasAnyChild()
+        search.addPrefixText(prefix)
+        searchResult.assertHasAnyChild()
     }
 }
 ```
