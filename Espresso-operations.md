@@ -6,7 +6,7 @@ Simple espresso operation looks like this
 ```kotlin
 onView(withId(R.id.send_button)).check(isDisplayed()).perform(click())
 ```
-the same with **Ultron** 
+the same with **Ultron**
 
 ```kotlin
 withId(R.id.send_button).isDisplayed().click()
@@ -67,13 +67,15 @@ hasDrawable(@DrawableRes resourceId: Int)
 hasAnyDrawable()
 
 //------ general ------ 
-withTimeout(timeoutMs: Long)            // set custom timeout for operations
-withResultHandler(resultHandlerBlock)   // set custom result handler and process operation result 
+withTimeout(timeoutMs: Long)                     // set custom timeout for operations
+withResultHandler(resultHandlerBlock)            // set custom result handler and process operation result 
+withAssertion(assertion: OperationAssertion)     // define custom assertion of action success
+withAssertion(name: String = "", isListened: Boolean = false, block: () -> Unit)
 ```
 
 ## Best practice
 
-Specify page elements as properties of PageObject class. 
+Specify page elements as properties of PageObject class.
 
 ```kotlin
 object SomePage : Page<SomePage>() {
@@ -131,7 +133,7 @@ To execute any operation inside dialog or popup with espresso you have to specif
 onView(withText("OK"))).inRoot(isDialog()).perform(click())
 onView(withText("Cancel")).inRoot(isPlatformPopup()).perform(click())
 ```
-Here is a point we need to put our minds on. 
+Here is a point we need to put our minds on.
 
 **Ultron extends not only `Matcher<View>` object but also `ViewInteraction` and `DataInteraction` objects**
 
@@ -155,14 +157,10 @@ fun someUserStepInsideSomePage(){
 Under the hood all espresso Ultron operations are described in `UltronEspressoInteraction` class. That is why you just need to extend this class using [kotlin extension function](https://kotlinlang.org/docs/extensions.html), e.g.
 ```kotlin
 fun <T> UltronEspressoInteraction<T>.appendText(text: String) = apply {
-    UltronEspresso.executeAction(
-        UltronEspressoOperation(
-            operationBlock = getInteractionActionBlock(AppendTextAction(text)),
-            name = "AppendText '$text' to ${getInteractionMatcher()}",
-            description = "${interaction!!::class.simpleName} APPEND_TEXT to ${getInteractionMatcher()} during $timeoutMs ms",
-            type = EspressoActionType.CUSTOM,
-            timeoutMs = timeoutMs ?: UltronConfig.Espresso.ACTION_TIMEOUT
-        )
+    executeAction(
+        operationBlock = getInteractionActionBlock(AppendTextAction(text)),
+        name = "Append text '$text' to ${getInteractionMatcher()}",
+        description = "${interaction!!::class.simpleName} APPEND_TEXT to ${getInteractionMatcher()} during $timeoutMs ms",
     )
 }
 ```
