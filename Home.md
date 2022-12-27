@@ -17,4 +17,4 @@ Common
 * [Add your SetUps and TearDowns to Allure report](https://github.com/alex-tiurin/ultron/wiki/Add-your-SetUps-and-TearDowns-to-Allure-report)
 * [Operation result as a boolean value](https://github.com/alex-tiurin/ultron/wiki/Boolean-operation-result)
 * [Handle a detailed result of any operation](https://github.com/alex-tiurin/ultron/wiki/Handle-a-detailed-result-of-any-operation)
-* [Custom assertions](https://github.com/open-tool/ultron/wiki/Custom-assertions)
+* [Custom operation assertion](https://github.com/open-tool/ultron/wiki/Custom-operation-assertions)
