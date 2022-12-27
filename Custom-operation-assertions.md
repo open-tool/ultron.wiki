@@ -1,4 +1,4 @@
-## Custom operations
+## Custom operation assertions
 
 Our applications are not perfect. It's often happens, that some action has no result. Mostly, this
 problem connected with bad app design and test device freeze.
