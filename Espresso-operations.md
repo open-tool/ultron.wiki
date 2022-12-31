@@ -65,6 +65,10 @@ contentDescriptionContains(text: String)
 assertMatches(condition: Matcher<View>) // execute custom espresso assertion as Ultron one
 hasDrawable(@DrawableRes resourceId: Int)
 hasAnyDrawable()
+hasCurrentTextColor(@ColorRes colorRes: Int)
+hasCurrentHintTextColor(@ColorRes colorRes: Int)
+hasShadowColor(@ColorRes colorRes: Int)
+hasHighlightColor(@ColorRes colorRes: Int)
 
 //------ general ------ 
 withTimeout(timeoutMs: Long)                     // set custom timeout for operations
