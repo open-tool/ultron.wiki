@@ -18,3 +18,4 @@ Common
 * [Operation result as a boolean value](https://github.com/alex-tiurin/ultron/wiki/Boolean-operation-result)
 * [Handle a detailed result of any operation](https://github.com/alex-tiurin/ultron/wiki/Handle-a-detailed-result-of-any-operation)
 * [Custom operation assertion](https://github.com/open-tool/ultron/wiki/Custom-operation-assertions)
+* [Avoiding nontrivial element lookup exceptions](https://github.com/open-tool/ultron/wiki/Avoiding-nontrivial-element-lookup-exceptions)
