@@ -8,7 +8,7 @@ If you observe such an exception, then this indicates a complex problem for test
 val toolbarTitle = withId(R.id.toolbar_title)
 
 fun assertToolbarTitleWithSuitableRoot(text: String) {
-         toolbarTitle.withSuitableRoot().hasText(text)
+    toolbarTitle.withSuitableRoot().hasText(text)
 }
 ```
 
@@ -19,7 +19,7 @@ You can also use the root matcher to set the root for Espresso view interaction.
 ```kotlin
 val toolbarTitle = withId(R.id.toolbar_title)
 onView(toolbarTitle).inRoot(withSuitableRoot(toolbarTitle)).check {
-//Your checks here
+    // Your checks here
 }
 ```
 
@@ -38,7 +38,7 @@ fun getListItem(positions: Int): FriendRecyclerItem {
     return recycler.getItem(positions)
 }
 
-//Usage:
+// Usage:
 
 getListItem(0).withSuitableRoot().isDisplayed()
 getListItem(0).name.withSuitableRoot().isDisplayed().click()
