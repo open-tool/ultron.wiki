@@ -19,7 +19,7 @@ You can also use the root matcher to set the root for Espresso view interaction.
 ```kotlin
 val toolbarTitle = withId(R.id.toolbar_title)
 onView(toolbarTitle).inRoot(withSuitableRoot(toolbarTitle)).check {
-...
+//Your checks here
 }
 ```
 
@@ -38,7 +38,7 @@ fun getListItem(positions: Int): FriendRecyclerItem {
     return recycler.getItem(positions)
 }
 
-...
+//Usage:
 
 getListItem(0).withSuitableRoot().isDisplayed()
 getListItem(0).name.withSuitableRoot().isDisplayed().click()
