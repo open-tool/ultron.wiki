@@ -1,4 +1,12 @@
-# RuleSequence + SetUps & TearDowns for tests = full control of your tests
+# Test conditions management 
+
+It is a feature that includes 3 parts
+
+- RuleSequence
+- SetUpRule & TearDownRule
+- @SetUp @TearDown annotations
+
+RuleSequence + SetUps & TearDowns for tests = full control of your tests
 
 - control the execution of pre- and postconditions of each test
 - control the moment of activity launching. It is one of the most  important point in android automation.
@@ -23,7 +31,7 @@ It is recommended to create `RuleSequence` in `BaseTest`. You will be able to ad
 
 ```kotlin
 abstract class BaseTest {
-    val setupRule = SetUpRule().add {
+    val setupRule = SetUpRule(name = "some name").add {
             // some resonable precondition for all tests, eg login or smth like that
         }
 
@@ -60,8 +68,8 @@ Moreover in combination with **RuleSequence** setup lambdas could be invoked bef
 Add lambda to `SetUpRule` without any string key and it will be executed before each test in class.
 
 ```kotlin
-open val setupRule = SetUpRule()
-    .add {
+open val setupRule = SetUpRule("Login user rule")
+    .add(name = "Login valid user $CURRENT_USER") {
         Log.info("Login valid user will be executed before any test is started")
         AccountManager(InstrumentationRegistry.getInstrumentation().targetContext).login(
             CURRENT_USER.login, CURRENT_USER.password
@@ -100,7 +108,7 @@ This rule allows you to specify lambdas which will be definitely invoked after a
 Add lambda to `TearDownRule` without any string key and it will be executed after each test in class.
 
 ```kotlin
-open val tearDownRule = TearDownRule()
+open val tearDownRule = TearDownRule(name = "Logout user from app")
     .add {
         AccountManager(InstrumentationRegistry.getInstrumentation().targetContext).logout()
     }
