@@ -1,5 +1,15 @@
-Ultron can generate artifacts for Allure report. Just apply recommended config.
+Ultron can generate artifacts for Allure report. 
 
+Just set Ultron `testInstrumentationRunner` in your app build.gradle file ([example build.gradle.kts](https://github.com/open-tool/ultron/blob/master/sample-app/build.gradle.kts#L14))
+
+```kotlin
+android {
+    defaultConfig {
+        testInstrumentationRunner = "com.atiurin.ultron.allure.UltronAllureTestRunner"
+        ...
+    }
+```
+and apply recommended config in your BaseTest class ([example BaseTest](https://github.com/open-tool/ultron/blob/master/sample-app/src/androidTest/java/com/atiurin/sampleapp/tests/BaseTest.kt#L31)).
 
 ```kotlin
 @BeforeClass @JvmStatic
@@ -8,11 +18,17 @@ fun setConfig() {
     UltronAllureConfig.applyRecommended()
 }
 ```
-You receive detailed report about all operations in your test. In case of failure report contains ultron log and screenshot.
+## Ultron Allure report contains:
+- Detailed report about all operations in your test
+- Logcat file (in case of failure)
+- Screenshot (in case of failure)
+- Ultron log file (in case of failure)
 
-You also can add any artifact you need. Read about it further.
+You also can add any artifact you need. It will be described later.
 
-![uiautomator](https://user-images.githubusercontent.com/12834123/232770278-33476a71-4578-4a91-bc15-b5e640f771e9.png)
+## Default report sample
+
+![uiautomator](https://user-images.githubusercontent.com/12834123/233330086-8b2ac807-786a-4f0f-83e7-06ab6d159d28.png)
 
 ***
 ## Ultron `step`
@@ -44,11 +60,11 @@ object ChatPage: Page<ChatPage>(){
     }
 }
 ```
-![allure report](https://user-images.githubusercontent.com/12834123/232760384-6a873837-cf4b-47bf-b8f9-c60ed204ac75.png)
+![espresso_steps](https://user-images.githubusercontent.com/12834123/233330257-f23dc9af-78c0-4242-81ea-55c65402fcc7.png)
 
 ## Allure for Compose 
 
-add 3 lines more for your config initialisation method
+add 3 lines more to your config initialisation method
 
 ```kotlin
 @BeforeClass @JvmStatic
@@ -59,7 +75,7 @@ fun setConfig() {
     UltronComposeConfig.addListener(DetailedOperationAllureListener())
 }
 ```
-![compose allure](https://user-images.githubusercontent.com/12834123/232760630-d835e8ce-7190-4de7-8b69-67ae8574af23.png)
+![compose](https://user-images.githubusercontent.com/12834123/233330286-b58e0d1e-07bd-427a-9f26-805a455ffcea.png)
 
 ## Custom config
 
@@ -71,6 +87,7 @@ UltronConfig.apply {
 }
 UltronAllureConfig.apply {
     this.attachUltronLog = false
+    this.attachLogcat = false
     this.detailedAllureReport = false
     this.addConditionsToReport = false
     this.addScreenshotPolicy = mutableSetOf(
@@ -81,6 +98,7 @@ UltronAllureConfig.apply {
 }
 UltronComposeConfig.apply {
     this.operationTimeoutMs = 7_000
+    ...
 }
 ```
 ## Add detailed info about your conditions to report
