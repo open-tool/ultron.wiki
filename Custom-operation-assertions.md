@@ -45,7 +45,7 @@ failure is a proper failure.
 
 * In case an operation is executed successfully but an assertion fails you may have several interactions of the operation and the assertion.
 
-* You may restrict the assertion time by using Ultron `withAssertion()` method, e.g.
+* You may restrict the assertion time by using Ultron `withTimeout()` method, e.g.
 
 ```kotlin
 button.withAssertion {
