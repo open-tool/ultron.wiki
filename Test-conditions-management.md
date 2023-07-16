@@ -1,5 +1,3 @@
-# Test conditions management 
-
 It is a feature that includes 3 parts
 
 - RuleSequence
