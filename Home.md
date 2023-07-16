@@ -15,7 +15,7 @@ UI Automator
 Common
 * [Allure report](https://github.com/open-tool/ultron/wiki/Allure)
 * [Listeners](https://github.com/alex-tiurin/ultron/wiki/Listeners)
-* [RuleSequence + SetUps & TearDowns for tests = full control under your tests](https://github.com/alex-tiurin/ultron/wiki/Full-control-of-your-tests) 
+* [Test conditions management: RuleSequence + SetUps & TearDowns](https://github.com/open-tool/ultron/wiki/Test-conditions-management) 
 * [Add your SetUps and TearDowns to Allure report](https://github.com/alex-tiurin/ultron/wiki/Add-your-SetUps-and-TearDowns-to-Allure-report)
 * [Operation result as a boolean value](https://github.com/alex-tiurin/ultron/wiki/Boolean-operation-result)
 * [Handle a detailed result of any operation](https://github.com/alex-tiurin/ultron/wiki/Handle-a-detailed-result-of-any-operation)
