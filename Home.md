@@ -13,6 +13,7 @@ UI Automator
 * [UI Automator operation (Both UiObject and UiObject2)](https://github.com/alex-tiurin/ultron/wiki/UI-Automator-operation)
 
 Common
+* [Configuration](https://github.com/open-tool/ultron/wiki/Configuration)
 * [Allure report](https://github.com/open-tool/ultron/wiki/Allure)
 * [Listeners](https://github.com/alex-tiurin/ultron/wiki/Listeners)
 * [Test conditions management: RuleSequence + SetUps & TearDowns](https://github.com/open-tool/ultron/wiki/Test-conditions-management) 
