@@ -9,6 +9,10 @@
 @JvmStatic
 fun speedUpAutomator() {
     UltronConfig.UiAutomator.speedUp()
+    //or apply the config
+    UltronConfig.apply {
+        accelerateUiAutomator = true
+    }
 }
 ```
 
