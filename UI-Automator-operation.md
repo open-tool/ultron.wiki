@@ -44,18 +44,25 @@ The last one looks a little bit better :)
 
 `byResId(R.id.button1)` actually returns `UltronUiObject2`.
 
-While the framework tries to execute UI Automator operation it catches a list of specified exceptions and tries to repeat operation during timeout (5 sec by default). Ofcourse, you are able to customise the list of processed exceptions. It is also available to specify custom timeout for any operation. It's explained below how to configure this part of framework.
+While the framework tries to execute UI Automator operation, it catches a list of specified exceptions and tries to repeat the operation during the timeout (5 seconds by default). Of course, you are able to customize the list of processed exceptions. It is also possible to specify a custom timeout for any operation. The configuration process for this part of the framework is explained below.
 
 ## `UltronUiObject2` api
 
-There is a set of static methods to create `UltronUiObject2`.
+There are factory methods to create `UltronUiObject2`.
 
 ```kotlin
 byResId(@IntegerRes resourceId: Int): UltronUiObject2 // specify element with target application resourceId
 by(bySelector: BySelector): UltronUiObject2           // eg by(By.res("com.android.camera2","shutter_button"))
 ```
 
-It has all methods of standart UiObject2 and also provide a lot of new features.
+To describe UI element with text or content description use following approach
+
+```kotlin
+val textElement = by(By.text("some text"))
+val contentDescElement = by(By.desc("Content desc"))
+```
+
+`UltronUiObject2` has all methods of standart UiObject2 and also provide a lot of new features.
 
 ```kotlin
 // data providers
