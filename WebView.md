@@ -32,7 +32,7 @@ selectFrameByIdOrName(idOrName: String, ..): WindowReference     // selects a su
 ```
 
 ### UltronWebElement
-`UltronWebElement` has a list of companion object methods that help us to create an instance of UltronWebElement. Full list is here - [UltronWebElement](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/core/espressoweb/webelement/UltronWebElement.kt)
+`UltronWebElement` has a list of factory methods that help us to create an instance of UltronWebElement. Full list is here - [UltronWebElement](https://github.com/open-tool/ultron/blob/603150ab12a703a19245ad08a48b036ce562dfd8/ultron/src/main/java/com/atiurin/ultron/core/espressoweb/webelement/UltronWebElement.kt#L311)
 
 ```kotlin
 import com.atiurin.ultron.core.espressoweb.webelement.UltronWebElement.Companion.id
