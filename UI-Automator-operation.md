@@ -137,6 +137,12 @@ isNotSelected()
 isDisplayed()
 isNotDisplayed()
 assertThat(assertBlock: UiObject2.() -> Boolean, assertionDescription: String) // custom assertion of UiObject2
+
+//------ general ------ 
+withTimeout(timeoutMs: Long)                     // set custom timeout for operations
+withResultHandler(resultHandlerBlock)            // set custom result handler and process operation result 
+withAssertion(assertion: OperationAssertion)     // define custom assertion of action success
+withAssertion(name: String = "", isListened: Boolean = false, block: () -> Unit)
 ```
 
 ## `UltronUiObject` api
