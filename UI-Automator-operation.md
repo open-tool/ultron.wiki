@@ -205,46 +205,4 @@ if (isButtonDisplayed) {
 
 ## Extend framework with your own action and assertion
 
-```kotlin
-//actually, UltronUiObject2 already has the same method addText
-// this is just an example of how to extend UltronUiObject2
-fun UltronUiObject2.appendText(appendText: String) = apply {
-        executeAction(
-            actionBlock = { uiObject2ProviderBlock()!!.text += appendText },
-            name = "AppendText '$appendText' to $selectorDesc",
-            description = "UiObject2 action '${UiAutomatorActionType.ADD_TEXT}' $selectorDesc appendText '$appendText' during $timeoutMs ms"
-        )
-    }
-// use new ability as native one
-object SomePage : Page<SomePage>() {
-    private val search = byResId(R.id.search)  
-    fun someUserStep(prefixText: String){
-         search.addPrefixText(prefix)
-    }
-}
-```
-The same easy way to add custom assertion
-
-```kotlin
-// actually it is not required to create custom  UltronOperationType, but could be useful later
-enum class CustomUltronOperations : UltronOperationType {
-    ASSERT_HAS_ANY_CHILD
-}
-// add extension function to UltronUiObject2 that calls `executeAssertion`
-fun UltronUiObject2.assertHasAnyChild() = apply {
-    executeAssertion(
-        assertionBlock = { uiObject2ProviderBlock()!!.childCount > 0 },
-        name = "Assert $selectorDesc has any child",
-        type = CustomUltronOperations.ASSERT_HAS_ANY_CHILD,
-        description = "UiObject2 assertion '${CustomUltronOperations.ASSERT_HAS_ANY_CHILD}' of $selectorDesc during $timeoutMs ms"
-    )
-}
-// use new ability as native one
-object SomePage : Page<SomePage>() {
-    private val searchResult = byResId(R.id.search_result)
-    fun someUserStep(prefixText: String){
-        search.addPrefixText(prefix)
-        searchResult.assertHasAnyChild()
-    }
-}
-```
+It's described in another page [here](https://github.com/open-tool/ultron/wiki/Ultron-Extension#ui-automator)
