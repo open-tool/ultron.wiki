@@ -43,6 +43,10 @@ The framework provides an extended API for compose UI testing.
 //config
 fun withTimeout(timeoutMs: Long)  // to change an operation timeout from default one
 fun withResultHandler(resultHandler: (ComposeOperationResult<UltronComposeOperation>) -> Unit) // provide a scope to modify operation result processing
+fun <T> isSuccess(action: UltronComposeSemanticsNodeInteraction.() -> T): Boolean
+fun withAssertion(assertion: OperationAssertion)
+fun withAssertion(name: String = "", isListened: Boolean = false, block: () -> Unit)
+
 //actions
 fun click(option: ClickOption? = null)
 fun clickCenterLeft(option: ClickOption? = null)
@@ -102,7 +106,11 @@ fun captureToImage(): ImageBitmap
 
 fun performMouseInput(block: MouseInjectionScope.() -> Unit)
 fun performSemanticsAction(key: SemanticsPropertyKey<AccessibilityAction<() -> Boolean>>) 
-fun <T> perform(block: (SemanticsNodeInteraction) -> T, option: PerformCustomBlockOption? = null): T
+fun perform(params: UltronComposeOperationParams? = null, block: (SemanticsNodeInteraction) -> Unit)
+fun <T> execute(params: UltronComposeOperationParams? = null, block: (SemanticsNodeInteraction) -> T): T
+
+fun getNode(): SemanticsNode
+fun <T> getNodeConfigProperty(key: SemanticsPropertyKey<T>): T
 
 //asserts
 fun assertIsDisplayed()
