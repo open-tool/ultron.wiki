@@ -179,4 +179,14 @@ getViewHolder(): RecyclerView.ViewHolder?
 getChild(childMatcher: Matcher<View>): Matcher<View> //return matcher to a child element
 withTimeout(timeoutMs: Long) //set custom timeout for the next operation
 withResultHandler(..) // allows you to process action on item by your own way
+
+// click options
+clickTopLeft(offsetX: Int = 0, offsetY: Int = 0)
+clickTopCenter(offsetY: Int)
+clickTopRight(offsetX: Int = 0, offsetY: Int = 0)
+clickCenterRight(offsetX: Int = 0)
+clickBottomRight(offsetX: Int = 0, offsetY: Int = 0)
+clickBottomCenter(offsetY: Int = 0)
+clickBottomLeft(offsetX: Int = 0, offsetY: Int = 0)
+clickCenterLeft(offsetX: Int = 0)
 ```
