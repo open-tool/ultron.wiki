@@ -30,6 +30,8 @@ swipeUp()
 swipeDown()
 scrollTo()
 perform(viewAction: ViewAction)          // execute custom espresso action as Ultron one
+perform(params: UltronEspressoActionParams? = null, block: (uiController: UiController, view: View) -> Unit)
+<T> execute(params: UltronEspressoActionParams? = null, block: (uiController: UiController, view: View) -> T): T
 
 //------ get View property actions ------ 
 getText() : String?
@@ -37,6 +39,8 @@ getContentDescription() : String?
 getDrawable() : Drawable?
 
 //------ assertions ------ 
+exists()
+doesNotExist()
 isDisplayed()
 isNotDisplayed()
 isCompletelyDisplayed()
@@ -69,12 +73,23 @@ hasCurrentTextColor(@ColorRes colorRes: Int)
 hasCurrentHintTextColor(@ColorRes colorRes: Int)
 hasShadowColor(@ColorRes colorRes: Int)
 hasHighlightColor(@ColorRes colorRes: Int)
-
+assertMatches(params: UltronEspressoAssertionParams? = null, block: (view: View) -> Boolean)
 //------ general ------ 
 withTimeout(timeoutMs: Long)                     // set custom timeout for operations
 withResultHandler(resultHandlerBlock)            // set custom result handler and process operation result 
 withAssertion(assertion: OperationAssertion)     // define custom assertion of action success
 withAssertion(name: String = "", isListened: Boolean = false, block: () -> Unit)
+
+//------ custom clicks ------
+clickTopLeft(offsetX: Int, offsetY: Int)
+clickTopCenter(offsetY: Int)
+clickTopRight(offsetX: Int, offsetY: Int)
+clickCenterRight(offsetX: Int)
+clickBottomRight(offsetX: Int, offsetY: Int)
+clickBottomCenter(offsetY: Int)
+clickBottomLeft(offsetX: Int, offsetY: Int)
+clickCenterLeft(offsetX: Int)
+
 ```
 
 ## Best practice
