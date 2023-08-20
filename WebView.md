@@ -65,9 +65,12 @@ assertThat(WebAssertion)                      // use any webAssertion to assert 
 
 isSuccess(block: UltronWebElement.() -> Unit) // transforms any action or assertion to Boolean value 
 reset()                                       // removes the Element and Window references from this interaction
+//------ general ------ 
 withTimeout(timeoutMs: Long)                  // set custom timeout
 withResultHandler(resultHandlerBlock)         // provides the ability to process operation result in custom way
 withContextual(UltronWebElement)              // set a parent element
+withAssertion(assertion: OperationAssertion)  // define custom assertion of action success
+withAssertion(name: String = "", isListened: Boolean = false, block: () -> Unit)
 ```
 
 ### UltronWebElements
