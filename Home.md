@@ -13,6 +13,7 @@ UI Automator
 * [UI Automator operation (Both UiObject and UiObject2)](https://github.com/alex-tiurin/ultron/wiki/UI-Automator-operation)
 
 Common
+* [Gradle Dependencies Management](https://github.com/open-tool/ultron/wiki/Gradle-Dependencies-Management)
 * [Configuration](https://github.com/open-tool/ultron/wiki/Configuration)
 * [Framework Extension](https://github.com/open-tool/ultron/wiki/Ultron-Extension)
 * [Allure report](https://github.com/open-tool/ultron/wiki/Allure)
