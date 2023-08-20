@@ -14,6 +14,7 @@ UI Automator
 
 Common
 * [Configuration](https://github.com/open-tool/ultron/wiki/Configuration)
+* [Framework Extension](https://github.com/open-tool/ultron/wiki/Ultron-Extension)
 * [Allure report](https://github.com/open-tool/ultron/wiki/Allure)
 * [Listeners](https://github.com/alex-tiurin/ultron/wiki/Listeners)
 * [Test conditions management: RuleSequence + SetUps & TearDowns](https://github.com/open-tool/ultron/wiki/Test-conditions-management) 
