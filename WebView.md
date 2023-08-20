@@ -123,33 +123,5 @@ object WebViewPage : Page<WebViewPage>() {
 
 ## Extend framework with your own Web operations
 
-Under the hood all espresso Ultron web operations are described in `UltronWebElement` class. That is why you just need to extend this class using [kotlin extension function](https://kotlinlang.org/docs/extensions.html), e.g.
-```kotlin
-// add action on wenView
-fun UltronWebElement.appendText(text: String) = apply {
-        executeOperation(
-            getUltronWebActionOperation (
-                webInteractionBlock = {
-                    webInteractionBlock().perform(DriverAtoms.webKeys(text))
-                },
-                name = "WebElement(${locator.type} = '$value') appendText '$text'",
-                description = "WebElement(${locator.type} = '$value') appendText '$text' during $timeoutMs ms"
-            )
-        )
-    }
-```
 
-Use it like
-```kotlin
-id("text_input").appendText("some text")
-```
-In case you need to add some assertion use `getUltronWebAssertionOperation()` instead of `getUltronWebActionOperation()`
-
-```kotlin
-// add action on wenView
-fun UltronWebElement.appendText(text: String) = apply {
-        executeOperation(
-            getUltronWebAssertionOperation (...)
-        )
-    }
-```
+It's described in another page [here](https://github.com/open-tool/ultron/wiki/Ultron-Extension#espresso-web)
