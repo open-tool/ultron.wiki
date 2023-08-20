@@ -1,4 +1,8 @@
-**Ultron** allows you to listen all stages of operation execution. 
+The framework has 2 types of listeners: UltronLifecycleListener & UltronRunListener
+
+# UltronLifecycleListener
+
+This one allows you to listen all stages of **Operation execution**. 
 
 ```kotlin
 abstract class UltronLifecycleListener {
@@ -23,69 +27,87 @@ abstract class UltronLifecycleListener {
 ```
 `Operation` object contains all info about operation (name, description, type, timeout)
 
-`OperationResult` object contains all info about operation result (success, exception, description etc) and also has a reference to `Operation`.
+`OperationResult` object contains all info about operation result (success, all exceptions that occured and exception that was thrown, description etc) and also has a reference to `Operation`.
 
 All listener methods will be executed before an exception will be thrown. It gives you a guarantee that all exceptions in your tests will be processed  as you want.
 
-## ScreenshotListener example
+### Log operation example
 
-Let's create screenshot listener which will make a screenshot in case of any operation failure and attach it to allure report.
+For instance, here is a listener that logs everything to Ultron log.
 ```kotlin
-class ScreenshotLifecycleListener : UltronLifecycleListener() {
+class LogLifecycleListener : UltronLifecycleListener() {
+    override fun before(operation: Operation) {
+        UltronLog.info("Start execution of ${operation.name}")
+    }
+
+    override fun afterSuccess(operationResult: OperationResult<Operation>) {
+        UltronLog.info("Successfully executed ${operationResult.operation.name}")
+    }
+
     override fun afterFailure(operationResult: OperationResult<Operation>) {
-        val file = createAttachmentFile()
-        UltronConfig.UiAutomator.uiDevice.takeScreenshot(file, 1f, 10)
-        AllureAndroidLifecycle.addAttachment(operationResult.operation.name, "image/png", ".png", file)
+        UltronLog.error("Failed ${operationResult.operation.name} with description: \n" +
+                "${operationResult.description} ")
     }
 }
 ```
-Add new listener to all Ultron lyfecycles. 
+
+You can create you own custom listener in the same way.
+
+```kotlin
+class CustomLifecycleListener : UltronLifecycleListener() {...}
+```
+
+Add new listener for Espresso, EspressoWeb and UI Automator Ultron operations using `UltronConfig.addGlobalListener()`.
+For Compose use another one - `UltronComposeConfig.addListener()`
+
 ```kotlin
 abstract class BaseTest {
     companion object {
         @BeforeClass @JvmStatic
         fun configureUltron() {
-            UltronConfig.addGlobalListener(ScreenshotLifecycleListener())
+            UltronConfig.addGlobalListener(CustomLifecycleListener())
+            UltronComposeConfig.addListener(CustomLifecycleListener())
         }
     }
 }
 ```
 
-# Configuration
+### Configuration
 
 Basically we already know how to add new listener. But there are other options to configure Ultron listeners.
 
 First of all Ultron by default already has [LogLifecycleListener](https://github.com/alex-tiurin/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/listeners/LogLifecycleListener.kt) that writes some usable info to logcat.
 
-## Lifecycles
+### Lifecycles
 
-Ultron has 3 different lifecycles that watch for different operations.
+Ultron has 4 different lifecycles that watch for different operations.
 - UltronEspressoOperationLifecycle
 - UltronWebLifecycle (WebView operations)
 - UltronUiAutomatorLifecycle
+- UltronComposeOperationLifecycle
 
 It is possible to add listener for any of these lifecycles.
 
-`UltronUiAutomatorLifecycle.addListener(ScreenshotLifecycleListener())`
+`UltronUiAutomatorLifecycle.addListener(CustomLifecycleListener())`
 
-In this case _ScreenshotLifecycleListener_ will be applied only for UI Automator operations.
+In this case `CustomLifecycleListener` will be applied only for UI Automator operations.
 
-## Global listeners
+### Global listeners
 
-It possible to add or delete global listener. The changes will be applied for all lifecycles.
+It possible to add or delete global listener. The changes will be applied for Espresso, EspressoWeb and UI Automator lifecycles.
 
 ```kotlin
 abstract class BaseTest {
     companion object {
         @BeforeClass @JvmStatic
         fun configureUltron() {
-            UltronConfig.addGlobalListener(ScreenshotLifecycleListener())
-            UltronConfig.removeGlobalListener(LogLifecycleListener::class.java)
+            UltronConfig.addGlobalListener(CustomLifecycleListener())
+            UltronConfig.removeGlobalListener(CustomLifecycleListener::class.java)
         }
     }
 }
 ```
-## Exclude operation from listeners monitor
+### Exclude operation from listeners monitor
 
 Ultron allows it to exclude operation from all listeners. This option is based on operation type.
 
@@ -119,5 +141,39 @@ abstract class BaseTest {
             UltronConfig.operationsExcludedFromListeners.add(CustomUltronOperations.ASSERT_HAS_ANY_CHILD)
         }
     }
+}
+```
+
+# UltronRunListener
+
+Allows you to add listener for Test Lifecycle. See [RunListener](https://github.com/open-tool/ultron/blob/master/ultron/src/main/java/com/atiurin/ultron/runner/RunListener.kt).
+
+It is available in case you use `ultron-allure` and set `testInstrumentationRunner`.
+
+```kotlin
+testInstrumentationRunner = "com.atiurin.ultron.allure.UltronAllureTestRunner"
+```
+
+It could be used, for instance, to attach your custom application log to Allure Report.
+
+```kotlin
+class AppLogAttachRunListener() : UltronRunListener() {
+    override fun testFailure(failure: Failure) {
+        val logFile: File = AppLogProvider.provide()
+        val fileName = AttachUtil.attachFile(
+            name = "app_log_file",
+            file = logFile,
+            mimeType = MimeType.PLAIN_TEXT
+        )
+    }
+}
+```
+
+Add custom RunListener to Allure config.
+```kotlin
+@BeforeClass @JvmStatic
+fun configureUltron() {
+    ...
+    UltronAllureConfig.addRunListener(AppLogAttachRunListener())
 }
 ```
