@@ -1,3 +1,5 @@
+Please, read [article about Compose](https://github.com/open-tool/ultron/wiki/Compose) before this one.
+
 Let's start with approaches that you can use without additional efforts. For example, you have identified `LazyList` in your tests code like
 
 ```kotlin
