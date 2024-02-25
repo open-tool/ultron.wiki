@@ -2,6 +2,7 @@ Ultron has a lot of cool features.
 
 Compose
 * [Compose UI testing](https://github.com/open-tool/ultron/wiki/Compose)
+* [Efficient Strategies for Locating Items in Compose LazyList](https://github.com/open-tool/ultron/wiki/Efficient-Strategies-for-Locating-Items-in-Compose-LazyList)
 
 Espresso 
 * [Espresso operations](https://github.com/alex-tiurin/ultron/wiki/Espresso-operations)
